@@ -70,4 +70,2196 @@
       font-family: var(--font-mincho);
       font-size: 15px;
       line-height: 2.0;
-      letter-spacing: 0
+      letter-spacing: 0.04em;
+      color: var(--sumicha);
+      background-color: var(--washi);
+      /* ごく淡い和紙繊維風SVGノイズ背景 */
+      background-image:
+        radial-gradient(rgba(182, 137, 91, 0.045) 1px, transparent 1px),
+        radial-gradient(rgba(138, 155, 118, 0.035) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cpath d='M10 24c16-3 24 4 36 1M82 18c14 2 20-3 32 2M20 84c18-2 26 5 42 0M72 104c16-4 28 2 44-1M46 52c12-2 18 3 30-1' stroke='%23B6895B' stroke-opacity='0.065' stroke-width='0.9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 36px 36px, 48px 48px, 140px 140px;
+      background-position: 0 0, 18px 18px, 0 0;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        font-size: 16px;
+      }
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--aitetsu);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       共通レイアウト・見出し・ボタン
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--inner-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 88px 0;
+      }
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .cedar-line {
+      height: 1px;
+      width: 40px;
+      background: linear-gradient(90deg, transparent, var(--sugi));
+      flex-shrink: 0;
+    }
+
+    .cedar-line.right {
+      background: linear-gradient(90deg, var(--sugi), transparent);
+    }
+
+    @media (min-width: 768px) {
+      .cedar-line {
+        width: 84px;
+      }
+    }
+
+    .section-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 1.65rem;
+      }
+    }
+
+    /* 小さな朱肉の花判子ドット */
+    .blossom-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--shuniku);
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    .section-sub {
+      margin: 12px auto 0;
+      max-width: 620px;
+      font-size: 0.92rem;
+      color: var(--sumicha-soft);
+      line-height: 1.9;
+    }
+
+    /* ボタン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-family: var(--font-mincho);
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-aitetsu {
+      background-color: var(--aitetsu);
+      color: #FFFDF7;
+    }
+
+    .btn-aitetsu:hover {
+      background-color: var(--aitetsu-dark);
+    }
+
+    .btn-matsuba {
+      background-color: var(--matsuba);
+      color: #FFFDF7;
+    }
+
+    .btn-matsuba:hover {
+      background-color: var(--matsuba-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--shironeri);
+      color: var(--sumicha);
+      border: 1px solid var(--sugi);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--tatami);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.84rem;
+    }
+
+    /* 杉板の木札バッジ */
+    .kifuda {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 4px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(180deg, #E5CFAD 0%, #D3B489 100%);
+      border: 1px solid var(--sugi);
+      box-shadow: 0 2px 6px rgba(62, 47, 38, 0.12);
+      color: var(--sumicha);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       画像未配置時（ローカルプレビュー）の控えめなフォールバック
+       ※ 正常読み込み時は一切表示されません
+    ============================================================ */
+    .img-slot {
+      position: relative;
+    }
+
+    .img-slot .missing-label {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      background-color: var(--tatami);
+      border: 1px dashed var(--sugi);
+      color: var(--sumicha-soft);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+
+    .img-slot.is-missing img,
+    .img-slot.is-missing picture {
+      display: none;
+    }
+
+    .img-slot.is-missing .missing-label {
+      display: flex;
+    }
+
+    /* ============================================================
+       スクロールフェードイン（prefers-reduced-motion対応）
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ============================================================
+       1. ヘッダー（sticky・半透明和紙）
+    ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(247, 241, 227, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(182, 137, 91, 0.35);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px 18px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: 10px 28px;
+        flex-wrap: nowrap;
+      }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .brand {
+        gap: 10px;
+        font-size: 1.05rem;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    .brand-logo-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .brand-logo-wrap {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand-logo-wrap.is-fallback .brand-logo {
+      display: none;
+    }
+
+    .brand-logo-wrap.is-fallback .brand-logo-fallback {
+      display: block;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--sumicha-soft);
+      white-space: nowrap;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-list a:hover {
+      color: var(--sumicha);
+      background-color: rgba(236, 228, 210, 0.75);
+    }
+
+    @media (min-width: 768px) {
+      .nav-list {
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+      .nav-list a {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+      }
+    }
+
+    /* ============================================================
+       2. ヒーローセクション（<picture> + HTMLオーバーレイ文字）
+    ============================================================ */
+    .hero {
+      padding: 20px 14px 48px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 28px 24px 64px;
+      }
+    }
+
+    .hero-visual {
+      position: relative;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      container-type: inline-size;
+      background-color: var(--tatami);
+      border: 1px solid var(--border-washi);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* 画像に重ねるHTMLテキスト（PC配置：左上の雪空余白） */
+    .hero-overlay {
+      position: absolute;
+      top: 12%;
+      left: 5.5%;
+      max-width: 34%;
+      text-align: left;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      margin: 0 0 0.45em;
+      font-family: var(--font-mincho);
+      font-size: clamp(1.6rem, 3.8cqw, 2.85rem);
+      font-weight: 600;
+      line-height: 1.48;
+      letter-spacing: 0.08em;
+      color: var(--sumicha);
+      text-shadow: 0 0 12px rgba(247, 241, 227, 0.9), 0 0 4px rgba(247, 241, 227, 0.95);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-family: var(--font-mincho);
+      font-size: clamp(0.85rem, 1.45cqw, 1.05rem);
+      font-weight: 500;
+      line-height: 1.85;
+      letter-spacing: 0.06em;
+      color: var(--sumicha);
+      text-shadow: 0 0 12px rgba(247, 241, 227, 0.9), 0 0 4px rgba(247, 241, 227, 0.95);
+    }
+
+    /* スマホ配置（767px以下）：縦長9:16 & 上部の広い雪空余白 */
+    @media (max-width: 767px) {
+      .hero-visual {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 10px;
+      }
+
+      .hero-overlay {
+        top: 3.5%;
+        left: 5.5%;
+        max-width: 86%;
+      }
+
+      .hero-title {
+        margin: 0 0 0.3em;
+        font-size: clamp(1.28rem, 6.2cqw, 1.9rem);
+        line-height: 1.32;
+      }
+
+      .hero-sub {
+        font-size: clamp(0.72rem, 3.15cqw, 0.94rem);
+        line-height: 1.55;
+      }
+    }
+
+    /* ヒーロー直下の2つの丸みのある和風ボタン */
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .hero-actions {
+        margin-top: 30px;
+        flex-direction: row;
+        gap: 18px;
+      }
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+      max-width: 260px;
+    }
+
+    /* ============================================================
+       3. ごあいさつ／想い（#concept）
+    ============================================================ */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .concept-grid {
+        grid-template-columns: 42% 1fr;
+        gap: 44px;
+      }
+    }
+
+    .concept-img-wrap {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--tatami);
+      border: 1px solid var(--border-washi);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .concept-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .concept-text {
+      background-color: var(--shironeri);
+      border: 1px solid var(--border-washi);
+      border-radius: var(--radius-md);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 768px) {
+      .concept-text {
+        padding: 36px 40px;
+      }
+    }
+
+    .concept-lead {
+      margin: 0 0 18px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .concept-text p {
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+      line-height: 2.0;
+    }
+
+    .concept-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 掛け軸風の折りたたみ巻物 */
+    .scroll-wrapper {
+      max-width: 780px;
+      margin: 48px auto 0;
+      text-align: center;
+    }
+
+    .scroll-cord {
+      width: 160px;
+      height: 26px;
+      margin: 0 auto -2px;
+    }
+
+    .scroll-rod {
+      position: relative;
+      height: 12px;
+      width: 100%;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #CFA97E 0%, #B6895B 55%, #916941 100%);
+      box-shadow: 0 3px 8px rgba(62, 47, 38, 0.16);
+      z-index: 2;
+    }
+
+    .scroll-rod::before,
+    .scroll-rod::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      width: 9px;
+      height: 16px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #7A5837 0%, #563C24 100%);
+    }
+
+    .scroll-rod::before { left: -4px; }
+    .scroll-rod::after { right: -4px; }
+
+    .scroll-body {
+      width: calc(100% - 20px);
+      margin: 0 auto;
+      background-color: var(--shironeri);
+      border-left: 1px solid var(--border-washi);
+      border-right: 1px solid var(--border-washi);
+      padding: 28px 20px;
+      box-shadow: inset 0 6px 12px rgba(62, 47, 38, 0.04), inset 0 -6px 12px rgba(62, 47, 38, 0.04);
+    }
+
+    @media (min-width: 768px) {
+      .scroll-body {
+        padding: 34px 44px;
+      }
+    }
+
+    .scroll-title {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .scroll-sub {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--sumicha-soft);
+    }
+
+    .scroll-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s ease;
+      text-align: left;
+    }
+
+    .scroll-panel.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .scroll-panel-inner {
+      overflow: hidden;
+    }
+
+    .scroll-prose {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(214, 199, 178, 0.85);
+    }
+
+    .scroll-prose h4 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    .scroll-prose p {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      line-height: 2.0;
+    }
+
+    .ethos-quote {
+      margin: 18px 0 24px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--sugi);
+      background-color: var(--tatami);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.91rem;
+      line-height: 2.0;
+    }
+
+    .seeds-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .seeds-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .seed-item {
+      background-color: var(--washi);
+      border: 1px solid var(--border-washi);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .seed-item h5 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .seed-sub {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--sumicha-soft);
+      margin-left: 4px;
+    }
+
+    .seed-item p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.85;
+      color: var(--sumicha-soft);
+    }
+
+    .scroll-closing {
+      margin: 6px 0 0;
+      padding: 16px 18px;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      background-color: rgba(138, 155, 118, 0.14);
+      font-size: 0.9rem;
+      line-height: 1.95;
+    }
+
+    /* ============================================================
+       4. おしながき（#menu）
+    ============================================================ */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .menu-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .menu-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background-color: var(--shironeri);
+      border: 1px solid var(--border-washi);
+      border-radius: var(--radius-md);
+      padding: 26px 14px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .menu-card .kifuda {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    .menu-icon-wrap {
+      width: 92px;
+      height: 92px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .menu-label {
+      font-size: 0.74rem;
+      color: var(--sugi);
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+
+    .menu-title {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .menu-desc {
+      margin: 0 0 16px;
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--sumicha-soft);
+      flex-grow: 1;
+    }
+
+    /* ============================================================
+       5. 今日のお茶診断（#diagnosis）
+    ============================================================ */
+    .quiz-outer {
+      max-width: 700px;
+      margin: 0 auto;
+      background-color: var(--tatami);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quiz-inner {
+      border: 1.5px dashed rgba(75, 98, 114, 0.48);
+      border-radius: var(--radius-md);
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-inner {
+        padding: 40px 42px;
+      }
+    }
+
+    .quiz-screen {
+      display: none;
+      animation: fadeSoft 0.4s ease;
+    }
+
+    .quiz-screen.is-active {
+      display: block;
+    }
+
+    @keyframes fadeSoft {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-illust-wrap {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-illust-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .quiz-progress-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 3px 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 253, 247, 0.75);
+      border: 1px solid var(--border-washi);
+      font-size: 0.8rem;
+      color: var(--sumicha-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .quiz-question {
+      margin: 0 0 22px;
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .quiz-choice-btn {
+      width: 100%;
+      padding: 14px 18px;
+      background-color: var(--shironeri);
+      border: 1px solid var(--border-washi);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 8px rgba(62, 47, 38, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .quiz-choice-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--aitetsu);
+      background-color: #FFFFFF;
+    }
+
+    .quiz-back {
+      margin-top: 18px;
+    }
+
+    .quiz-back-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.84rem;
+      color: var(--sumicha-soft);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 6px 12px;
+    }
+
+    .quiz-back-btn:hover {
+      color: var(--sumicha);
+    }
+
+    .result-avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: var(--shironeri);
+      border: 3px solid var(--border-washi);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .result-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .result-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: var(--sumicha-soft);
+    }
+
+    .result-name {
+      margin: 6px 0 10px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .result-desc {
+      margin: 0 auto 20px;
+      max-width: 480px;
+      font-size: 0.94rem;
+    }
+
+    .omamori-box {
+      max-width: 440px;
+      margin: 0 auto 24px;
+      padding: 16px 20px;
+      background-color: var(--shironeri);
+      border: 1.5px dashed var(--sugi);
+      border-radius: var(--radius-md);
+    }
+
+    .omamori-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--sumicha-soft);
+      margin-bottom: 4px;
+    }
+
+    .omamori-text {
+      margin: 0;
+      font-family: var(--font-klee);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       6. なかま（#members）
+    ============================================================ */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .members-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .member-card {
+      background-color: var(--shironeri);
+      border: 1px solid var(--border-washi);
+      border-radius: var(--radius-md);
+      padding: 24px 14px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .member-avatar {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: var(--tatami);
+      border: 2px solid var(--sugi);
+      box-shadow: 0 3px 10px rgba(62, 47, 38, 0.08);
+      aspect-ratio: 1 / 1;
+    }
+
+    .member-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .member-name {
+      margin: 0 0 4px;
+      font-size: 1.06rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .member-role {
+      margin: 0 0 10px;
+      font-size: 0.74rem;
+      color: var(--sugi);
+    }
+
+    .member-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--sumicha-soft);
+    }
+
+    /* ============================================================
+       7. ひだまりアトリエのご案内（#atelier）
+    ============================================================ */
+    .os-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 720px) {
+      .os-intro-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .os-room-card {
+      background-color: var(--shironeri);
+      border: 1px solid var(--border-washi);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .os-room-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .os-room-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.85;
+      color: var(--sumicha-soft);
+    }
+
+    .atelier-box {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: var(--shironeri);
+      border: 1px solid var(--sugi);
+      border-radius: var(--radius-lg);
+      padding: 34px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 768px) {
+      .atelier-box {
+        padding: 46px 48px;
+      }
+    }
+
+    .atelier-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .atelier-head h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: 0.06em;
+    }
+
+    .atelier-head p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--sumicha-soft);
+    }
+
+    .atelier-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 680px) {
+      .atelier-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .atelier-panel {
+      background-color: var(--tatami);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      border: 1px solid rgba(182, 137, 91, 0.35);
+    }
+
+    .atelier-panel h4 {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .atelier-panel ul,
+    .atelier-panel ol {
+      margin: 0;
+      padding-left: 1.2em;
+      font-size: 0.87rem;
+      line-height: 1.85;
+    }
+
+    .qa-list {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      border-top: 1px solid var(--border-washi);
+    }
+
+    .qa-item {
+      border-bottom: 1px solid var(--border-washi);
+    }
+
+    .qa-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 4px;
+      font-size: 0.91rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qa-plus {
+      color: var(--sugi);
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+
+    .qa-item[open] .qa-plus {
+      transform: rotate(45deg);
+    }
+
+    .qa-answer {
+      margin: 0;
+      padding: 0 6px 16px;
+      font-size: 0.87rem;
+      line-height: 1.9;
+      color: var(--sumicha-soft);
+    }
+
+    .code-box {
+      max-width: 480px;
+      margin: 0 auto 24px;
+      padding: 16px 20px;
+      background-color: var(--washi);
+      border: 1px dashed var(--sugi);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .code-note {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      color: var(--sumicha-soft);
+    }
+
+    .code-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .code-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .copy-btn {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--sugi);
+      background-color: var(--shironeri);
+      font-size: 0.78rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--tatami);
+    }
+
+    .atelier-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .atelier-actions {
+        flex-direction: row;
+        gap: 16px;
+      }
+    }
+
+    .atelier-actions .btn {
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .atelier-gentle-note {
+      margin: 22px 0 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--sumicha-soft);
+    }
+
+    .atelier-gentle-note a {
+      color: var(--aitetsu);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ============================================================
+       8. フッター
+    ============================================================ */
+    .site-footer {
+      padding: 40px 0 56px;
+      text-align: center;
+    }
+
+    .footer-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .footer-line {
+      height: 1px;
+      width: 80px;
+      background-color: var(--border-washi);
+    }
+
+    @media (min-width: 768px) {
+      .footer-line {
+        width: 160px;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--sumicha-soft);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--sumicha);
+      border-bottom-color: var(--sugi);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--sumicha-soft);
+      letter-spacing: 0.08em;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--sumicha);
+      color: var(--shironeri);
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 24px rgba(62, 47, 38, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+
+  <!--
+    ============================================================
+    【SITE_CONFIG】リンクURLや参加コードはここで一括管理できます。
+    ※ 空文字 "" のリンクを押すと、404にならず「準備中」の優しい案内を表示します。
+    ============================================================
+  -->
+  <script>
+    const SITE_CONFIG = {
+      // マシュマロをなでるWebアプリ（公開済みURL）
+      marshmallowUrl: "https://hidamari-mokalatte.github.io/marshmallow-pet/",
+      // ひだまりアトリエの参加コード
+      joinCode: "hidamari",
+      // モカとラテのお便り（noteクリエイターページ）
+      noteUrl: "https://note.com/mokalatte_couple",
+      // ひだまりアトリエ案内記事（note）
+      noteIntroUrl: "https://note.com/mokalatte_couple/n/nb70fdc835866",
+      // LINEスタンプURL
+      stampUrl: "https://line.me/S/shop/sticker/author/5884079",
+      // LINEオープンチャットURL
+      openChatUrl: "https://line.me/ti/g2/2X0sUcmlhh4R8xx-UTesKCplXbZVQd49ENMvjA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default",
+      // SNS・リンクまとめ
+      instagramUrl: "https://www.instagram.com/mokalatte_couple?hvrq=cjB5NGlsMWI0cG93",
+      threadsUrl: "https://www.threads.com/@mokalatte_couple",
+      litlinkUrl: "https://lit.link/eda9f120-5c3e-45ad-b4aa-96e3b20bd150"
+    };
+  </script>
+</head>
+<body>
+  <!-- ============================================================
+       1. ヘッダー
+  ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="ひだまり庵モカラテ トップへ">
+        <span class="brand-logo-wrap">
+          <img
+            src="images/logo.png"
+            alt="ひだまり庵モカラテ ロゴ"
+            class="brand-logo"
+            onerror="this.closest('.brand-logo-wrap').classList.add('is-fallback')"
+          />
+          <!-- 藍鉄の丸印アイコン（images/logo.png 未配置時のフォールバック） -->
+          <svg class="brand-logo-fallback" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="12.5" fill="#4B6272" stroke="#3B4E5C" stroke-width="1"/>
+            <circle cx="14" cy="14" r="10" fill="none" stroke="rgba(255,253,247,0.45)" stroke-width="0.7"/>
+            <path d="M14 8.5c2.2 2.4 2.2 6.8 0 11-2.2-4.2-2.2-8.6 0-11Z" stroke="#FFFDF7" stroke-width="1.2" fill="rgba(255,253,247,0.18)"/>
+            <path d="M10.5 13c1.6 1.2 2.6 2.6 3.5 4.2M17.5 13c-1.6 1.2-2.6 2.6-3.5 4.2" stroke="#FFFDF7" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>ひだまり庵モカラテ</span>
+      </a>
+
+      <nav aria-label="ページ内メニュー">
+        <ul class="nav-list">
+          <li><a href="#concept">想い</a></li>
+          <li><a href="#diagnosis">お茶診断</a></li>
+          <li><a href="#menu">おしながき</a></li>
+          <li><a href="#members">なかま</a></li>
+          <li><a href="#atelier">アトリエ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================================================
+         2. ヒーローセクション（PC 16:9 / スマホ 9:16 自動切り替え）
+    ============================================================ -->
+    <section class="hero" aria-label="トップビジュアル">
+      <div class="hero-visual img-slot">
+        <picture class="hero-picture">
+          <source media="(max-width: 767px)" srcset="images/hero-sp.jpg">
+          <img
+            src="images/hero.jpg"
+            alt="雪の庭の飛び石に立つ和装のモカとラテ、奥の灯りのともる和室に座るマシュマロ"
+            class="hero-img"
+            onerror="this.closest('.img-slot').classList.add('is-missing')"
+          >
+        </picture>
+        <div class="missing-label">images/hero.jpg（スマホ: images/hero-sp.jpg）</div>
+
+        <div class="hero-overlay">
+          <h1 class="hero-title">静かに満ちて、<br />ここに在る。</h1>
+          <p class="hero-sub">古き良きぬくもりに包まれる、<br />心の小さな居場所。</p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener" class="btn btn-aitetsu">
+          マシュマロをなでる
+        </a>
+        <a href="#diagnosis" class="btn btn-matsuba">
+          今日のお茶診断
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. ごあいさつ／想い（#concept）
+    ============================================================ -->
+    <section id="concept">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-title-row">
+            <span class="cedar-line" aria-hidden="true"></span>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>想い<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <span class="cedar-line right" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="concept-grid reveal">
+          <div class="concept-img-wrap img-slot">
+            <img
+              src="images/concept.jpg"
+              alt="雪景色の見える和室でお茶を囲むモカとラテと、そばで眠るマシュマロ"
+              onerror="this.closest('.img-slot').classList.add('is-missing')"
+            >
+            <div class="missing-label">images/concept.jpg</div>
+          </div>
+
+          <div class="concept-text">
+            <p class="concept-lead">静かに満ちて、ここに在る。</p>
+            <p>世の中がどんどん早くなって、便利なものや楽しいことがすぐに手に入る時代。</p>
+            <p>それでも、ふと静かになった夜に「自分はこれでいいのかな」「ちゃんと歩けているのかな」と、心もとなくなることはありませんか。</p>
+            <p>ここは、誰かと競う場所でも、急いで変わる場所でもありません。</p>
+            <p>引き戸を開けて、あたたかいお茶を一服。誠実に今日を過ごした自分を「おかげさま」「ま、いっか」と労いながら、本来の自分らしい心地よさへ帰っていく小さな居場所です。</p>
+            <p>モカ・ラテ・マシュマロと、いつでもお待ちしています。</p>
+          </div>
+        </div>
+
+        <!-- 掛け軸風の折りたたみ巻物 -->
+        <div class="scroll-wrapper reveal">
+          <svg class="scroll-cord" viewBox="0 0 160 26" fill="none" aria-hidden="true">
+            <path d="M12 24 L80 4 L148 24" stroke="#B6895B" stroke-width="1.6"/>
+            <circle cx="80" cy="4" r="2.8" fill="#B85C4F"/>
+          </svg>
+          <div class="scroll-rod" aria-hidden="true"></div>
+
+          <div class="scroll-body">
+            <h3 class="scroll-title">心にそっと、しまう話</h3>
+            <p class="scroll-sub">もうすこし、ゆっくり読んでみたい方へ</p>
+
+            <button type="button" class="btn btn-outline btn-sm" id="scrollToggleBtn" aria-expanded="false" aria-controls="scrollPanel">
+              巻物をひらく
+            </button>
+
+            <div class="scroll-panel" id="scrollPanel">
+              <div class="scroll-panel-inner">
+                <div class="scroll-prose">
+                  <h4>二つのしあわせと、大切にしたい「古き良き心」</h4>
+                  <p>
+                    日々の心地よさには、二つのかたちがあると言われます。<br />
+                    ひとつは、おいしいものや便利さに出会ったときの明るさ（<strong>ヘドニア</strong>）。<br />
+                    もうひとつは、派手ではないけれど「自分らしく在るな」「心が静かに満ちているな」と奥に残るしあわせ（<strong>ユーダイモニア</strong>）。
+                  </p>
+                  <p>
+                    ユーダイモニアは、古代ギリシャの哲学者アリストテレスが説いた言葉で、「良い精霊とともに在る」という意味が込められています。一時的な浮き沈みではなく、本来の自分の良さを大切にしながら納得して生きる、静かで持続的な幸福感です。
+                  </p>
+
+                  <div class="ethos-quote">
+                    私たちは、そんな「静かに満ちるしあわせ」が、むかしから大切にされてきた古き良き暮らしの知恵と重なり合っていると感じています。<br /><br />
+                    <strong>丁寧な挨拶を交わすこと。<br />小さな約束や誠実さを守ること。<br />自分も相手も、同じように敬うこと。<br />「ありがとう」「おかげさま」を忘れないこと。</strong>
+                  </div>
+
+                  <h4>『ひだまりモカラテOS』で育む、6つのたいせつな種</h4>
+
+                  <div class="seeds-grid">
+                    <div class="seed-item">
+                      <h5>① そのままの自分でいい<span class="seed-sub">［自己受容］</span></h5>
+                      <p>うまくいかない日も、つけ忘れた日さえ「ま、いっか」と笑って。今の自分を丸ごと受け入れます。</p>
+                    </div>
+                    <div class="seed-item">
+                      <h5>② やさしくつながる<span class="seed-sub">［他者とのポジティブな関係］</span></h5>
+                      <p>比較や評価から少し離れ、穏やかな気配や小さな感謝の循環の中で、安心してつながります。</p>
+                    </div>
+                    <div class="seed-item">
+                      <h5>③ 自分のペースを選ぶ<span class="seed-sub">［自律性］</span></h5>
+                      <p>外側の基準ではなく、その日の体調や心の電池残量に合わせて、心地よいリズムを選びます。</p>
+                    </div>
+                    <div class="seed-item">
+                      <h5>④ 安心できる環境をととのえる<span class="seed-sub">［環境制御力］</span></h5>
+                      <p>家計の見通しづくりや思考を休めるひとときを通して、お金や心のまわりに静かな安心感を取り戻します。</p>
+                    </div>
+                    <div class="seed-item">
+                      <h5>⑤ 今日の小さな意味に気づく<span class="seed-sub">［人生の目的］</span></h5>
+                      <p>数字やタスクに追われるのではなく、「今日、何にほっとしたか」「何を大切にしたいか」に気づきます。</p>
+                    </div>
+                    <div class="seed-item">
+                      <h5>⑥ ゆっくり変わる自分を知る<span class="seed-sub">［個人的成長］</span></h5>
+                      <p>誰かと競うのではなく、「昨日より少し心が軽くなった」という静かな変化を重ねていきます。</p>
+                    </div>
+                  </div>
+
+                  <p class="scroll-closing">
+                    何ができなくても、ただそこに在るだけでいい。<br />
+                    毎日の中でふっと深呼吸して、「大丈夫、私にはちゃんと価値がある」と思い出せる場所でありたいと願っています。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scroll-rod" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. おしながき（#menu）
+    ============================================================ -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-title-row">
+            <span class="cedar-line" aria-hidden="true"></span>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>おしながき<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <span class="cedar-line right" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="menu-grid reveal">
+          <!-- お便り -->
+          <div class="menu-card">
+            <div class="menu-icon-wrap img-slot">
+              <img src="images/menu-note.png" alt="和紙のお便り" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/menu-note.png</div>
+            </div>
+            <span class="menu-label">モカとラテのお便り・note</span>
+            <h3 class="menu-title">お便り</h3>
+            <p class="menu-desc">日々の気づきやものづくりの想いを、ゆっくり読めます。</p>
+            <a data-config="noteUrl" href="https://note.com/mokalatte_couple" target="_blank" rel="noopener" class="btn btn-outline btn-sm">お便りをめくる</a>
+          </div>
+
+          <!-- マシュマロ -->
+          <div class="menu-card">
+            <div class="menu-icon-wrap img-slot">
+              <img src="images/menu-marshmallow.png" alt="座布団で眠るマシュマロ" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/menu-marshmallow.png</div>
+            </div>
+            <span class="menu-label">ただマシュマロをなでるだけ</span>
+            <h3 class="menu-title">マシュマロ</h3>
+            <p class="menu-desc">おしゃべりする元気もない夜に、そっとなでるだけの場所です。</p>
+            <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener" class="btn btn-aitetsu btn-sm">なでにいく</a>
+          </div>
+
+          <!-- アトリエ -->
+          <div class="menu-card">
+            <span class="kifuda">準備中</span>
+            <div class="menu-icon-wrap img-slot">
+              <img src="images/menu-atelier.png" alt="文机と筆のアトリエ" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/menu-atelier.png</div>
+            </div>
+            <span class="menu-label">ひだまりアトリエ</span>
+            <h3 class="menu-title">アトリエ</h3>
+            <p class="menu-desc">アプリ『ひだまりモカラテOS』を一緒に育てる静かな開発室です。</p>
+            <a href="#atelier" class="btn btn-outline btn-sm">案内を見る</a>
+          </div>
+
+          <!-- スタンプ -->
+          <div class="menu-card">
+            <div class="menu-icon-wrap img-slot">
+              <img src="images/menu-stamp.png" alt="桜の絵馬のLINEスタンプ" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/menu-stamp.png</div>
+            </div>
+            <span class="menu-label">LINEスタンプ</span>
+            <h3 class="menu-title">スタンプ</h3>
+            <p class="menu-desc">毎日のやり取りにそっと添えられる、やさしいスタンプたち。</p>
+            <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener" class="btn btn-outline btn-sm">見てみる</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. 今日のお茶診断（#diagnosis）
+    ============================================================ -->
+    <section id="diagnosis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-title-row">
+            <span class="cedar-line" aria-hidden="true"></span>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>今日のお茶診断<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <span class="cedar-line right" aria-hidden="true"></span>
+          </div>
+          <p class="section-sub">三つの問いに答えて、今のこころに合う一服を。</p>
+        </div>
+
+        <div class="quiz-outer reveal">
+          <div class="quiz-inner">
+            <!-- スタート画面 -->
+            <div class="quiz-screen is-active" id="quizStart">
+              <div class="quiz-illust-wrap img-slot">
+                <img src="images/tea-diagnosis.png" alt="湯呑みと急須と和菓子" onerror="this.closest('.img-slot').classList.add('is-missing')">
+                <div class="missing-label">images/tea-diagnosis.png</div>
+              </div>
+              <p style="margin: 0 0 22px; font-size: 0.94rem;">肩の力を抜いて、今の気持ちに近いものをえらんでくださいね。</p>
+              <button type="button" class="btn btn-aitetsu" id="quizStartBtn">一服えらぶ</button>
+            </div>
+
+            <!-- 質問画面 -->
+            <div class="quiz-screen" id="quizQuestion">
+              <span class="quiz-progress-label" id="quizProgressLabel">一問目 / 三問</span>
+              <h3 class="quiz-question" id="quizQuestionText">問い</h3>
+              <div class="quiz-choices" id="quizChoices"></div>
+              <div class="quiz-back">
+                <button type="button" class="quiz-back-btn" id="quizBackBtn">ひとつ戻る</button>
+              </div>
+            </div>
+
+            <!-- 結果画面 -->
+            <div class="quiz-screen" id="quizResult">
+              <div class="result-avatar img-slot" id="resultAvatarWrap">
+                <img id="resultImg" src="images/moka.jpg" alt="" onerror="this.closest('.img-slot').classList.add('is-missing')">
+                <div class="missing-label" id="resultMissingLabel"></div>
+              </div>
+              <span class="result-kicker">今のこころに合う一服</span>
+              <h3 class="result-name" id="resultName">お茶の名前</h3>
+              <p class="result-desc" id="resultDesc">説明</p>
+
+              <div class="omamori-box">
+                <div class="omamori-label">今日のお守り言葉</div>
+                <p class="omamori-text" id="resultOmamori">お守り言葉</p>
+              </div>
+
+              <div class="result-actions">
+                <a href="#menu" class="btn btn-matsuba" id="resultActionBtn">おすすめへ</a>
+                <button type="button" class="btn btn-outline btn-sm" id="quizRestartBtn">もう一度えらぶ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. なかま（#members）
+    ============================================================ -->
+    <section id="members">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-title-row">
+            <span class="cedar-line" aria-hidden="true"></span>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>なかま<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <span class="cedar-line right" aria-hidden="true"></span>
+          </div>
+          <p class="section-sub">この庵のあるじたち</p>
+        </div>
+
+        <div class="members-grid reveal">
+          <div class="member-card">
+            <div class="member-avatar img-slot">
+              <img src="images/moka.jpg" alt="丸メガネと藍の羽織のモカ" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/moka.jpg</div>
+            </div>
+            <h3 class="member-name">モカ</h3>
+            <p class="member-role">丸メガネと藍の羽織</p>
+            <p class="member-desc">行動力と直感の担当。「ま、いっか」の中に小さな一歩を見つけるのが得意。</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar img-slot">
+              <img src="images/latte.jpg" alt="片耳リボンと桜色の着物のラテ" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/latte.jpg</div>
+            </div>
+            <h3 class="member-name">ラテ</h3>
+            <p class="member-role">片耳リボンと桜色の着物</p>
+            <p class="member-desc">繊細な心で寄り添うケアの担当。「あなたも大事、私も大事」を少しずつ練習中。</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar img-slot">
+              <img src="images/marshmallow.jpg" alt="茶トラ猫のマシュマロ" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/marshmallow.jpg</div>
+            </div>
+            <h3 class="member-name">マシュマロ</h3>
+            <p class="member-role">茶トラ猫</p>
+            <p class="member-desc">何も足さず何も引かず、ただそこにいてすべてを受け止めてくれる存在。</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar img-slot">
+              <img src="images/scone.jpg" alt="松葉色の羽織のビーバー、スコーンさん" onerror="this.closest('.img-slot').classList.add('is-missing')">
+              <div class="missing-label">images/scone.jpg</div>
+            </div>
+            <h3 class="member-name">スコーンさん</h3>
+            <p class="member-role">松葉色の羽織のビーバー</p>
+            <p class="member-desc">絡まった「事実」と「思い込み」を静かに切り分けてくれる案内人。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. ひだまりアトリエのご案内（#atelier）
+    ============================================================ -->
+    <section id="atelier">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-title-row">
+            <span class="cedar-line" aria-hidden="true"></span>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>ひだまりアトリエ<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <span class="cedar-line right" aria-hidden="true"></span>
+          </div>
+          <p class="section-sub">準備中のアプリ『ひだまりモカラテOS』の4つのお部屋</p>
+        </div>
+
+        <div class="os-intro-grid reveal">
+          <div class="os-room-card">
+            <h3>① モカラテ家計簿</h3>
+            <p>お金の不安を少しずつ減らしながら、「今日、何に幸せを感じたか」に気づくための家計簿。</p>
+          </div>
+          <div class="os-room-card">
+            <h3>② ひだまりチャット</h3>
+            <p>正解を押しつけず、否定しない対話を通して、自分の心の状態にそっと気づける場所。</p>
+          </div>
+          <div class="os-room-card">
+            <h3>③ ひだまり黒板 ＆ バーチャルヨガ</h3>
+            <p>言葉にしなくても、同じ空の下で誰かと深呼吸できる静かな空間。</p>
+          </div>
+          <div class="os-room-card">
+            <h3>④ 所作 モカとラテの優しい日々のたしなみ</h3>
+            <p>品格・ユーダイモニア：誠実さ・おもてなし・おかげさまを静かにたしなむ。</p>
+          </div>
+        </div>
+
+        <div class="atelier-box reveal">
+          <div class="atelier-head">
+            <h3>LINEオープンチャット<br />『モカとラテのひだまりアトリエ』</h3>
+            <p>ここは、雑談サロンではありません。アプリを一緒に育てる静かな開発室です。</p>
+          </div>
+
+          <div class="atelier-cols">
+            <div class="atelier-panel">
+              <h4>ここは、雑談サロンではありません</h4>
+              <ul>
+                <li>雑談やあいさつは基本的に不要</li>
+                <li>通知はオフのままで大丈夫</li>
+                <li>メッセージへの返信義務なし</li>
+              </ul>
+            </div>
+
+            <div class="atelier-panel">
+              <h4>アトリエでの3つの過ごし方</h4>
+              <ol>
+                <li>読むだけ［ROM専］でそっと見守る</li>
+                <li>2択アンケートにポチッと参加</li>
+                <li>先行テスターでひと足先に試す</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="qa-list">
+            <details class="qa-item">
+              <summary>
+                <span>本名や普段のLINEは見えますか？</span>
+                <span class="qa-plus" aria-hidden="true">＋</span>
+              </summary>
+              <p class="qa-answer">見えません。オープンチャット専用のお好きなニックネームとアイコンで参加できます。</p>
+            </details>
+            <details class="qa-item">
+              <summary>
+                <span>頻繁に見に行けなくても大丈夫ですか？</span>
+                <span class="qa-plus" aria-hidden="true">＋</span>
+              </summary>
+              <p class="qa-answer">大丈夫です。心が落ち着いたときや、気が向いたときだけのぞいてみてください。</p>
+            </details>
+            <details class="qa-item">
+              <summary>
+                <span>途中で退出したくなったら？</span>
+                <span class="qa-plus" aria-hidden="true">＋</span>
+              </summary>
+              <p class="qa-answer">あいさつなしで、いつでも静かに退出していただいて大丈夫です。</p>
+            </details>
+          </div>
+
+          <div class="code-box">
+            <p class="code-note">入り口の小さな合言葉（参加コード）</p>
+            <div class="code-row">
+              <span class="code-value" id="joinCodeText">hidamari</span>
+              <button type="button" class="copy-btn" id="copyCodeBtn">コピー</button>
+            </div>
+          </div>
+
+          <div class="atelier-actions">
+            <a data-config="noteIntroUrl" href="https://note.com/mokalatte_couple/n/nb70fdc835866" target="_blank" rel="noopener" class="btn btn-outline">案内記事をよむ（note）</a>
+            <a data-config="openChatUrl" href="https://line.me/ti/g2/2X0sUcmlhh4R8xx-UTesKCplXbZVQd49ENMvjA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener" class="btn btn-aitetsu">アトリエの扉をひらく</a>
+          </div>
+
+          <p class="atelier-gentle-note">
+            まだ少し緊張するな、という方は →
+            <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener">マシュマロをなでに行く</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       8. フッター
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-divider" aria-hidden="true">
+        <span class="footer-line"></span>
+        <span class="blossom-dot"></span>
+        <span class="footer-line"></span>
+      </div>
+
+      <div class="footer-links">
+        <a data-config="instagramUrl" href="https://www.instagram.com/mokalatte_couple?hvrq=cjB5NGlsMWI0cG93" target="_blank" rel="noopener">Instagram</a>
+        <a data-config="threadsUrl" href="https://www.threads.com/@mokalatte_couple" target="_blank" rel="noopener">Threads</a>
+        <a data-config="noteUrl" href="https://note.com/mokalatte_couple" target="_blank" rel="noopener">note</a>
+        <a data-config="litlinkUrl" href="https://lit.link/eda9f120-5c3e-45ad-b4aa-96e3b20bd150" target="_blank" rel="noopener">Lit.link</a>
+        <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener">LINEスタンプ</a>
+      </div>
+
+      <p class="footer-copy">© ひだまり庵モカラテ</p>
+    </div>
+  </footer>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       JavaScript
+  ============================================================ -->
+  <script>
+    (function () {
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("is-show");
+        }, 3000);
+      }
+
+      // 1. SITE_CONFIG をリンクに反映（空文字のときは優しい「準備中」案内）
+      function bindConfigLink(el, key, emptyMsg) {
+        const url = (SITE_CONFIG[key] || "").trim();
+        if (!url) {
+          el.setAttribute("href", "#");
+          el.removeAttribute("target");
+          el.removeAttribute("rel");
+          el.onclick = function (e) {
+            e.preventDefault();
+            showToast(emptyMsg || "ただいま準備中です。もうしばらくお待ちくださいね。");
+          };
+        } else {
+          el.setAttribute("href", url);
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener");
+          el.onclick = null;
+        }
+      }
+
+      document.querySelectorAll("[data-config]").forEach(function (el) {
+        const key = el.getAttribute("data-config");
+        const msg = key === "openChatUrl"
+          ? "ただいま準備中です（SITE_CONFIG.openChatUrl にURLを登録してください）。"
+          : "ただいま準備中です。もうしばらくお待ちくださいね。";
+        bindConfigLink(el, key, msg);
+      });
+
+      // 2. 参加コード表示・コピー
+      const joinCode = SITE_CONFIG.joinCode || "hidamari";
+      document.getElementById("joinCodeText").textContent = joinCode;
+      const copyCodeBtn = document.getElementById("copyCodeBtn");
+      copyCodeBtn.addEventListener("click", function () {
+        const ta = document.createElement("textarea");
+        ta.value = joinCode;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          copyCodeBtn.textContent = "コピーしました";
+          showToast("コピーしました");
+          setTimeout(function () {
+            copyCodeBtn.textContent = "コピー";
+          }, 2200);
+        } catch (err) {
+          showToast("参加コードは「" + joinCode + "」です");
+        }
+        document.body.removeChild(ta);
+      });
+
+      // 3. 掛け軸・巻物の折りたたみ
+      const scrollToggleBtn = document.getElementById("scrollToggleBtn");
+      const scrollPanel = document.getElementById("scrollPanel");
+      scrollToggleBtn.addEventListener("click", function () {
+        const isOpen = scrollToggleBtn.getAttribute("aria-expanded") === "true";
+        const next = !isOpen;
+        scrollToggleBtn.setAttribute("aria-expanded", String(next));
+        scrollPanel.classList.toggle("is-open", next);
+        scrollToggleBtn.textContent = next ? "巻物をとじる" : "巻物をひらく";
+      });
+
+      // 4. スクロールフェードイン（IntersectionObserver）
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      // 5. 今日のお茶診断（3問 → 4結果）
+      const STEP_LABELS = ["一問目 / 三問", "二問目 / 三問", "三問目 / 三問"];
+      const QUESTIONS = [
+        {
+          text: "今のあたまの中は？",
+          choices: [
+            { label: "静かにお散歩中", score: { moka: 2 } },
+            { label: "少しだけ風がある（迷いがある）", score: { scone: 2 } },
+            { label: "考えごとがいっぱい", score: { latte: 1, marshmallow: 1 } }
+          ]
+        },
+        {
+          text: "いま一番ほしいのは？",
+          choices: [
+            { label: "背すじが整う、小さな一歩", score: { moka: 2 } },
+            { label: "あたたかい安心感", score: { latte: 2 } },
+            { label: "何もしない静かな余白", score: { marshmallow: 2 } },
+            { label: "絡まったものをほどく時間", score: { scone: 2 } }
+          ]
+        },
+        {
+          text: "今日のじぶんは？",
+          choices: [
+            { label: "よくがんばった！", score: { moka: 1, latte: 1 } },
+            { label: "まあまあ、ぼちぼち", score: { scone: 1, latte: 1 } },
+            { label: "もう電池が切れそう…", score: { marshmallow: 2 } }
+          ]
+        }
+      ];
+
+      const RESULTS = {
+        moka: {
+          name: "煎茶（モカ）",
+          img: "images/moka.jpg",
+          borderColor: "#4B6272",
+          desc: "失敗も「ま、いっか」で流して、背すじをすっと整える一服。",
+          omamori: "「少しドジでも、ここまで歩んだ今日に花まる。」",
+          actionLabel: "お便りをめくる",
+          configKey: "noteUrl"
+        },
+        latte: {
+          name: "桜湯（ラテ）",
+          img: "images/latte.jpg",
+          borderColor: "#DF9A9E",
+          desc: "気を張りつめた心をゆるめ、「私も大事、あなたも大事」に戻る一服。",
+          omamori: "「まず、あなた自身の心にいちばん優しいお湯をそそいで。」",
+          actionLabel: "マシュマロをなでる",
+          configKey: "marshmallowUrl"
+        },
+        marshmallow: {
+          name: "あたたかい白湯・ほうじ茶（マシュマロ）",
+          img: "images/marshmallow.jpg",
+          borderColor: "#E8A96B",
+          desc: "今日は何もしなくて100点満点。まずはマシュマロをなでにいく一服。",
+          omamori: "「今日もここまで過ごせただけで、100点満点だよ。」",
+          actionLabel: "マシュマロをなでる",
+          configKey: "marshmallowUrl"
+        },
+        scone: {
+          name: "黒豆茶（スコーンさん）",
+          img: "images/scone.jpg",
+          borderColor: "#8A9B76",
+          desc: "絡まった事実と思い込みを静かにほどく、落ち着いた一服。",
+          omamori: "「ひとつずつ並べ直せば、きっと大丈夫が見えてくる。」",
+          actionLabel: "お便りをめくる",
+          configKey: "noteUrl"
+        }
+      };
+
+      const quizStart = document.getElementById("quizStart");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizResult = document.getElementById("quizResult");
+      const quizStartBtn = document.getElementById("quizStartBtn");
+      const quizBackBtn = document.getElementById("quizBackBtn");
+      const quizRestartBtn = document.getElementById("quizRestartBtn");
+      const quizProgressLabel = document.getElementById("quizProgressLabel");
+      const quizQuestionText = document.getElementById("quizQuestionText");
+      const quizChoices = document.getElementById("quizChoices");
+
+      let step = 0;
+      const answers = [];
+
+      function showScreen(target) {
+        [quizStart, quizQuestion, quizResult].forEach(function (el) {
+          el.classList.remove("is-active");
+        });
+        target.classList.add("is-active");
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[step];
+        quizProgressLabel.textContent = STEP_LABELS[step];
+        quizQuestionText.textContent = q.text;
+        quizChoices.innerHTML = "";
+        q.choices.forEach(function (c) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-choice-btn";
+          btn.textContent = c.label;
+          btn.addEventListener("click", function () {
+            answers[step] = c.score;
+            if (step < QUESTIONS.length - 1) {
+              step += 1;
+              renderQuestion();
+            } else {
+              renderResult();
+            }
+          });
+          quizChoices.appendChild(btn);
+        });
+      }
+
+      function renderResult() {
+        const total = { moka: 0, latte: 0, marshmallow: 0, scone: 0 };
+        answers.forEach(function (s) {
+          Object.keys(s).forEach(function (k) {
+            total[k] += s[k];
+          });
+        });
+
+        let winner = "moka";
+        let max = -1;
+        ["moka", "latte", "marshmallow", "scone"].forEach(function (k) {
+          if (total[k] > max) {
+            max = total[k];
+            winner = k;
+          }
+        });
+
+        const res = RESULTS[winner];
+        const avatarWrap = document.getElementById("resultAvatarWrap");
+        const resultImg = document.getElementById("resultImg");
+        avatarWrap.classList.remove("is-missing");
+        avatarWrap.style.borderColor = res.borderColor;
+        document.getElementById("resultMissingLabel").textContent = res.img;
+        resultImg.src = res.img;
+        resultImg.alt = res.name;
+
+        document.getElementById("resultName").textContent = res.name;
+        document.getElementById("resultDesc").textContent = res.desc;
+        document.getElementById("resultOmamori").textContent = res.omamori;
+
+        const actionBtn = document.getElementById("resultActionBtn");
+        actionBtn.textContent = res.actionLabel;
+        bindConfigLink(actionBtn, res.configKey, "ただいま準備中です。もうしばらくお待ちくださいね。");
+
+        showScreen(quizResult);
+      }
+
+      quizStartBtn.addEventListener("click", function () {
+        step = 0;
+        answers.length = 0;
+        renderQuestion();
+        showScreen(quizQuestion);
+      });
+
+      quizBackBtn.addEventListener("click", function () {
+        if (step === 0) {
+          showScreen(quizStart);
+        } else {
+          step -= 1;
+          renderQuestion();
+        }
+      });
+
+      quizRestartBtn.addEventListener("click", function () {
+        step = 0;
+        answers.length = 0;
+        showScreen(quizStart);
+      });
+    })();
+  </script>
+</body>
+</html>
