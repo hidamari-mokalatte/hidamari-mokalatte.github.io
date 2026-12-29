@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>モカ・ラテ｜静かに満ちて、ここに在る。</title>
+  <title>ひだまり庵モカラテ｜静かに満ちて、ここに在る。</title>
   <meta name="description" content="古き良きぬくもりに包まれる、心の小さな居場所。レッサーパンダのモカとラテ、茶トラ猫のマシュマロ、案内人のスコーンさんがお迎えします。" />
 
   <!-- Open Graph（SNSシェア用設定） -->
-  <meta property="og:title" content="モカ・ラテ｜静かに満ちて、ここに在る。" />
+  <meta property="og:title" content="ひだまり庵モカラテ｜静かに満ちて、ここに在る。" />
   <meta property="og:description" content="古き良きぬくもりに包まれる、心の小さな居場所。『ひだまりモカラテOS』と静かな開発室のご案内。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="images/hero.jpg" />
+
+  <!-- Favicon（ブラウザのタブ用マーク） -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
 
   <!-- Google Fonts: Shippori Mincho / Klee One -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -381,12 +384,59 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-size: 1.05rem;
+      gap: 8px;
+      font-size: 0.98rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .brand {
+        gap: 10px;
+        font-size: 1.05rem;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    .brand-logo-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .brand-logo-wrap {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand-logo-wrap.is-fallback .brand-logo {
+      display: none;
+    }
+
+    .brand-logo-wrap.is-fallback .brand-logo-fallback {
+      display: block;
     }
 
     .nav-list {
@@ -1432,16 +1482,18 @@
       marshmallowUrl: "https://hidamari-mokalatte.github.io/marshmallow-pet/",
       // ひだまりアトリエの参加コード
       joinCode: "hidamari",
-      // モカとラテのお便り（note）
-      noteUrl: "",
+      // モカとラテのお便り（noteクリエイターページ）
+      noteUrl: "https://note.com/mokalatte_couple",
+      // ひだまりアトリエ案内記事（note）
+      noteIntroUrl: "https://note.com/mokalatte_couple/n/nb70fdc835866",
       // LINEスタンプURL
-      stampUrl: "",
+      stampUrl: "https://line.me/S/shop/sticker/author/5884079",
       // LINEオープンチャットURL
-      openChatUrl: "",
+      openChatUrl: "https://line.me/ti/g2/2X0sUcmlhh4R8xx-UTesKCplXbZVQd49ENMvjA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default",
       // SNS・リンクまとめ
-      instagramUrl: "",
-      threadsUrl: "",
-      litlinkUrl: ""
+      instagramUrl: "https://www.instagram.com/mokalatte_couple?hvrq=cjB5NGlsMWI0cG93",
+      threadsUrl: "https://www.threads.com/@mokalatte_couple",
+      litlinkUrl: "https://lit.link/eda9f120-5c3e-45ad-b4aa-96e3b20bd150"
     };
   </script>
 </head>
@@ -1451,15 +1503,23 @@
   ============================================================ -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="モカ・ラテ トップへ">
-        <!-- 藍鉄の丸印アイコン（茶葉・花紋様） -->
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="14" r="12.5" fill="#4B6272" stroke="#3B4E5C" stroke-width="1"/>
-          <circle cx="14" cy="14" r="10" fill="none" stroke="rgba(255,253,247,0.45)" stroke-width="0.7"/>
-          <path d="M14 8.5c2.2 2.4 2.2 6.8 0 11-2.2-4.2-2.2-8.6 0-11Z" stroke="#FFFDF7" stroke-width="1.2" fill="rgba(255,253,247,0.18)"/>
-          <path d="M10.5 13c1.6 1.2 2.6 2.6 3.5 4.2M17.5 13c-1.6 1.2-2.6 2.6-3.5 4.2" stroke="#FFFDF7" stroke-width="1" stroke-linecap="round"/>
-        </svg>
-        <span>モカ・ラテ</span>
+      <a href="#top" class="brand" aria-label="ひだまり庵モカラテ トップへ">
+        <span class="brand-logo-wrap">
+          <img
+            src="images/logo.png"
+            alt="ひだまり庵モカラテ ロゴ"
+            class="brand-logo"
+            onerror="this.closest('.brand-logo-wrap').classList.add('is-fallback')"
+          />
+          <!-- 藍鉄の丸印アイコン（images/logo.png 未配置時のフォールバック） -->
+          <svg class="brand-logo-fallback" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="12.5" fill="#4B6272" stroke="#3B4E5C" stroke-width="1"/>
+            <circle cx="14" cy="14" r="10" fill="none" stroke="rgba(255,253,247,0.45)" stroke-width="0.7"/>
+            <path d="M14 8.5c2.2 2.4 2.2 6.8 0 11-2.2-4.2-2.2-8.6 0-11Z" stroke="#FFFDF7" stroke-width="1.2" fill="rgba(255,253,247,0.18)"/>
+            <path d="M10.5 13c1.6 1.2 2.6 2.6 3.5 4.2M17.5 13c-1.6 1.2-2.6 2.6-3.5 4.2" stroke="#FFFDF7" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>ひだまり庵モカラテ</span>
       </a>
 
       <nav aria-label="ページ内メニュー">
@@ -1640,7 +1700,7 @@
             <span class="menu-label">モカとラテのお便り・note</span>
             <h3 class="menu-title">お便り</h3>
             <p class="menu-desc">日々の気づきやものづくりの想いを、ゆっくり読めます。</p>
-            <a data-config="noteUrl" href="#" class="btn btn-outline btn-sm">お便りをめくる</a>
+            <a data-config="noteUrl" href="https://note.com/mokalatte_couple" target="_blank" rel="noopener" class="btn btn-outline btn-sm">お便りをめくる</a>
           </div>
 
           <!-- マシュマロ -->
@@ -1677,7 +1737,7 @@
             <span class="menu-label">LINEスタンプ</span>
             <h3 class="menu-title">スタンプ</h3>
             <p class="menu-desc">毎日のやり取りにそっと添えられる、やさしいスタンプたち。</p>
-            <a data-config="stampUrl" href="#" class="btn btn-outline btn-sm">見てみる</a>
+            <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener" class="btn btn-outline btn-sm">見てみる</a>
           </div>
         </div>
       </div>
@@ -1890,8 +1950,8 @@
           </div>
 
           <div class="atelier-actions">
-            <a data-config="noteUrl" href="#" class="btn btn-outline">案内記事をよむ（note）</a>
-            <a data-config="openChatUrl" href="#" class="btn btn-aitetsu">アトリエの扉をひらく</a>
+            <a data-config="noteIntroUrl" href="https://note.com/mokalatte_couple/n/nb70fdc835866" target="_blank" rel="noopener" class="btn btn-outline">案内記事をよむ（note）</a>
+            <a data-config="openChatUrl" href="https://line.me/ti/g2/2X0sUcmlhh4R8xx-UTesKCplXbZVQd49ENMvjA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener" class="btn btn-aitetsu">アトリエの扉をひらく</a>
           </div>
 
           <p class="atelier-gentle-note">
@@ -1915,14 +1975,14 @@
       </div>
 
       <div class="footer-links">
-        <a data-config="instagramUrl" href="#">Instagram</a>
-        <a data-config="threadsUrl" href="#">Threads</a>
-        <a data-config="noteUrl" href="#">note</a>
-        <a data-config="litlinkUrl" href="#">Lit.link</a>
-        <a data-config="stampUrl" href="#">LINEスタンプ</a>
+        <a data-config="instagramUrl" href="https://www.instagram.com/mokalatte_couple?hvrq=cjB5NGlsMWI0cG93" target="_blank" rel="noopener">Instagram</a>
+        <a data-config="threadsUrl" href="https://www.threads.com/@mokalatte_couple" target="_blank" rel="noopener">Threads</a>
+        <a data-config="noteUrl" href="https://note.com/mokalatte_couple" target="_blank" rel="noopener">note</a>
+        <a data-config="litlinkUrl" href="https://lit.link/eda9f120-5c3e-45ad-b4aa-96e3b20bd150" target="_blank" rel="noopener">Lit.link</a>
+        <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener">LINEスタンプ</a>
       </div>
 
-      <p class="footer-copy">© モカ・ラテ / ひだまり庵</p>
+      <p class="footer-copy">© ひだまり庵モカラテ</p>
     </div>
   </footer>
 
