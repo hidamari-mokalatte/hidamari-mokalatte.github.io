@@ -264,35 +264,8 @@
       font-size: 0.84rem;
     }
 
-    /* 杉板の木札バッジ */
-    .kifuda {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 10px;
-      border-radius: 4px;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.08) 0px,
-          rgba(255, 255, 255, 0.08) 2px,
-          transparent 2px,
-          transparent 6px
-        ),
-        linear-gradient(180deg, #E5CFAD 0%, #D3B489 100%);
-      border: 1px solid var(--sugi);
-      box-shadow: 0 2px 6px rgba(62, 47, 38, 0.12);
-      color: var(--sumicha);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      line-height: 1.5;
-      white-space: nowrap;
-    }
-
     /* ============================================================
        画像未配置時（ローカルプレビュー）の控えめなフォールバック
-       ※ 正常読み込み時は一切表示されません
     ============================================================ */
     .img-slot {
       position: relative;
@@ -439,6 +412,21 @@
       display: block;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    @media (min-width: 768px) {
+      .header-right {
+        gap: 14px;
+        flex-wrap: nowrap;
+      }
+    }
+
     .nav-list {
       display: flex;
       align-items: center;
@@ -476,6 +464,35 @@
         font-size: 0.9rem;
         padding: 6px 12px;
       }
+    }
+
+    /* 言語切り替えボタン（JP / EN） */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      background-color: var(--tatami);
+      border: 1px solid var(--border-washi);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--sumicha-soft);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.is-active {
+      background-color: var(--aitetsu);
+      color: #FFFDF7;
     }
 
     /* ============================================================
@@ -578,7 +595,7 @@
       }
     }
 
-    /* ヒーロー直下の2つの丸みのある和風ボタン */
+    /* ヒーロー直下の和風ボタン */
     .hero-actions {
       margin-top: 26px;
       display: flex;
@@ -586,13 +603,14 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    @media (min-width: 520px) {
+    @media (min-width: 600px) {
       .hero-actions {
         margin-top: 30px;
         flex-direction: row;
-        gap: 18px;
+        gap: 16px;
       }
     }
 
@@ -839,10 +857,10 @@
       gap: 14px;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 900px) {
       .menu-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
       }
     }
 
@@ -855,7 +873,7 @@
       background-color: var(--shironeri);
       border: 1px solid var(--border-washi);
       border-radius: var(--radius-md);
-      padding: 26px 14px 22px;
+      padding: 24px 12px 20px;
       box-shadow: var(--shadow-soft);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -865,15 +883,9 @@
       box-shadow: var(--shadow-hover);
     }
 
-    .menu-card .kifuda {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-    }
-
     .menu-icon-wrap {
-      width: 92px;
-      height: 92px;
+      width: 84px;
+      height: 84px;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
@@ -887,23 +899,29 @@
       mix-blend-mode: multiply;
     }
 
+    .menu-icon-wrap.is-ippai-fallback svg {
+      width: 68px;
+      height: 68px;
+    }
+
     .menu-label {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       color: var(--sugi);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       margin-bottom: 2px;
+      line-height: 1.4;
     }
 
     .menu-title {
       margin: 0 0 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       line-height: 1.4;
     }
 
     .menu-desc {
       margin: 0 0 16px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       line-height: 1.75;
       color: var(--sumicha-soft);
       flex-grow: 1;
@@ -1481,6 +1499,8 @@
     const SITE_CONFIG = {
       // マシュマロをなでるWebアプリ（公開済みURL）
       marshmallowUrl: "https://hidamari-mokalatte.github.io/marshmallow-pet/",
+      // お疲れさまの一杯カード（公開済みURL）
+      ippaiCardUrl: "https://hidamari-mokalatte.github.io/ippai-card/",
       // ひだまりアトリエの参加コード
       joinCode: "hidamari",
       // モカとラテのお便り（noteクリエイターページ）
@@ -1520,18 +1540,25 @@
             <path d="M10.5 13c1.6 1.2 2.6 2.6 3.5 4.2M17.5 13c-1.6 1.2-2.6 2.6-3.5 4.2" stroke="#FFFDF7" stroke-width="1" stroke-linecap="round"/>
           </svg>
         </span>
-        <span>ひだまり庵モカラテ</span>
+        <span data-i18n="brandName">ひだまり庵モカラテ</span>
       </a>
 
-      <nav aria-label="ページ内メニュー">
-        <ul class="nav-list">
-          <li><a href="#concept">想い</a></li>
-          <li><a href="#diagnosis">お茶診断</a></li>
-          <li><a href="#menu">おしながき</a></li>
-          <li><a href="#members">なかま</a></li>
-          <li><a href="#atelier">アトリエ</a></li>
-        </ul>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="ページ内メニュー">
+          <ul class="nav-list">
+            <li><a href="#concept" data-i18n="navConcept">想い</a></li>
+            <li><a href="#diagnosis" data-i18n="navDiagnosis">お茶診断</a></li>
+            <li><a href="#menu" data-i18n="navMenu">おしながき</a></li>
+            <li><a href="#members" data-i18n="navMembers">なかま</a></li>
+            <li><a href="#atelier" data-i18n="navAtelier">アトリエ</a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="ja" aria-pressed="true">JP</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1553,17 +1580,20 @@
         <div class="missing-label">images/hero.jpg（スマホ: images/hero-sp.jpg）</div>
 
         <div class="hero-overlay">
-          <h1 class="hero-title">静かに満ちて、<br />ここに在る。</h1>
-          <p class="hero-sub">古き良きぬくもりに包まれる、<br />心の小さな居場所。</p>
+          <h1 class="hero-title" data-i18n-html="heroTitle">静かに満ちて、<br />ここに在る。</h1>
+          <p class="hero-sub" data-i18n-html="heroSub">古き良きぬくもりに包まれる、<br />心の小さな居場所。</p>
         </div>
       </div>
 
       <div class="hero-actions">
-        <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener" class="btn btn-aitetsu">
+        <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener" class="btn btn-aitetsu" data-i18n="heroBtnPet">
           マシュマロをなでる
         </a>
-        <a href="#diagnosis" class="btn btn-matsuba">
+        <a href="#diagnosis" class="btn btn-matsuba" data-i18n="heroBtnTea">
           今日のお茶診断
+        </a>
+        <a data-config="ippaiCardUrl" href="https://hidamari-mokalatte.github.io/ippai-card/" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="heroBtnIppai">
+          一杯カードを贈る
         </a>
       </div>
     </section>
@@ -1576,7 +1606,7 @@
         <div class="section-head reveal">
           <div class="section-title-row">
             <span class="cedar-line" aria-hidden="true"></span>
-            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>想い<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span><span data-i18n="conceptHeading">想い</span><span class="blossom-dot" aria-hidden="true"></span></h2>
             <span class="cedar-line right" aria-hidden="true"></span>
           </div>
         </div>
@@ -1592,12 +1622,12 @@
           </div>
 
           <div class="concept-text">
-            <p class="concept-lead">静かに満ちて、ここに在る。</p>
-            <p>世の中がどんどん早くなって、便利なものや楽しいことがすぐに手に入る時代。</p>
-            <p>それでも、ふと静かになった夜に「自分はこれでいいのかな」「ちゃんと歩けているのかな」と、心もとなくなることはありませんか。</p>
-            <p>ここは、誰かと競う場所でも、急いで変わる場所でもありません。</p>
-            <p>引き戸を開けて、あたたかいお茶を一服。誠実に今日を過ごした自分を「おかげさま」「どうにかなる」と労いながら、本来の自分らしい心地よさへ帰っていく小さな居場所です。</p>
-            <p>モカ・ラテ・マシュマロと、いつでもお待ちしています。</p>
+            <p class="concept-lead" data-i18n="conceptLead">静かに満ちて、ここに在る。</p>
+            <p data-i18n="conceptP1">世の中がどんどん早くなって、便利なものや楽しいことがすぐに手に入る時代。</p>
+            <p data-i18n="conceptP2">それでも、ふと静かになった夜に「自分はこれでいいのかな」「ちゃんと歩けているのかな」と、心もとなくなることはありませんか。</p>
+            <p data-i18n="conceptP3">ここは、誰かと競う場所でも、急いで変わる場所でもありません。</p>
+            <p data-i18n="conceptP4">引き戸を開けて、あたたかいお茶を一服。誠実に今日を過ごした自分を「おかげさま」「どうにかなる」と労いながら、本来の自分らしい心地よさへ帰っていく小さな居場所です。</p>
+            <p data-i18n="conceptP5">モカ・ラテ・マシュマロと、いつでもお待ちしています。</p>
           </div>
         </div>
 
@@ -1610,61 +1640,61 @@
           <div class="scroll-rod" aria-hidden="true"></div>
 
           <div class="scroll-body">
-            <h3 class="scroll-title">心にそっと、しまう話</h3>
-            <p class="scroll-sub">もうすこし、ゆっくり読んでみたい方へ</p>
+            <h3 class="scroll-title" data-i18n="scrollTitle">心にそっと、しまう話</h3>
+            <p class="scroll-sub" data-i18n="scrollSub">もうすこし、ゆっくり読んでみたい方へ</p>
 
-            <button type="button" class="btn btn-outline btn-sm" id="scrollToggleBtn" aria-expanded="false" aria-controls="scrollPanel">
+            <button type="button" class="btn btn-outline btn-sm" id="scrollToggleBtn" aria-expanded="false" aria-controls="scrollPanel" data-i18n="scrollOpenBtn">
               巻物をひらく
             </button>
 
             <div class="scroll-panel" id="scrollPanel">
               <div class="scroll-panel-inner">
                 <div class="scroll-prose">
-                  <h4>二つのしあわせと、大切にしたい「古き良き心」</h4>
-                  <p>
+                  <h4 data-i18n="scrollH4A">二つのしあわせと、大切にしたい「古き良き心」</h4>
+                  <p data-i18n-html="scrollPA1">
                     日々の心地よさには、二つのかたちがあると言われます。<br />
                     ひとつは、おいしいものや便利さに出会ったときの明るさ（<strong>ヘドニア</strong>）。<br />
                     もうひとつは、派手ではないけれど「自分らしく在るな」「心が静かに満ちているな」と奥に残るしあわせ（<strong>ユーダイモニア</strong>）。
                   </p>
-                  <p>
+                  <p data-i18n="scrollPA2">
                     ユーダイモニアは、古代ギリシャの哲学者アリストテレスが説いた言葉で、「良い精霊とともに在る」という意味が込められています。一時的な浮き沈みではなく、本来の自分の良さを大切にしながら納得して生きる、静かで持続的な幸福感です。
                   </p>
 
-                  <div class="ethos-quote">
+                  <div class="ethos-quote" data-i18n-html="ethosQuote">
                     私たちは、そんな「静かに満ちるしあわせ」が、むかしから大切にされてきた古き良き暮らしの知恵と重なり合っていると感じています。<br /><br />
                     <strong>丁寧な挨拶を交わすこと。<br />小さな約束や誠実さを守ること。<br />自分も相手も、同じように敬うこと。<br />「ありがとう」「おかげさま」を忘れないこと。</strong>
                   </div>
 
-                  <h4>『ひだまりモカラテOS』で育む、6つのたいせつな種</h4>
+                  <h4 data-i18n="scrollH4B">『ひだまりモカラテOS』で育む、6つのたいせつな種</h4>
 
                   <div class="seeds-grid">
                     <div class="seed-item">
-                      <h5>① そのままの自分でいい<span class="seed-sub">［自己受容］</span></h5>
-                      <p>うまくいかない日も、つけ忘れた日も、責めずにそっとひと息。今の自分をありのまま受け止めます。</p>
+                      <h5 data-i18n-html="seed1Title">① そのままの自分でいい<span class="seed-sub">［自己受容］</span></h5>
+                      <p data-i18n="seed1Desc">うまくいかない日も、つけ忘れた日も、責めずにそっとひと息。今の自分をありのまま受け止めます。</p>
                     </div>
                     <div class="seed-item">
-                      <h5>② やさしくつながる<span class="seed-sub">［他者とのポジティブな関係］</span></h5>
-                      <p>比較や評価から少し離れ、穏やかな気配や小さな感謝の循環の中で、安心してつながります。</p>
+                      <h5 data-i18n-html="seed2Title">② やさしくつながる<span class="seed-sub">［他者とのポジティブな関係］</span></h5>
+                      <p data-i18n="seed2Desc">比較や評価から少し離れ、穏やかな気配や小さな感謝の循環の中で、安心してつながります。</p>
                     </div>
                     <div class="seed-item">
-                      <h5>③ 自分のペースを選ぶ<span class="seed-sub">［自律性］</span></h5>
-                      <p>外側の基準ではなく、その日の体調や心の電池残量に合わせて、心地よいリズムを選びます。</p>
+                      <h5 data-i18n-html="seed3Title">③ 自分のペースを選ぶ<span class="seed-sub">［自律性］</span></h5>
+                      <p data-i18n="seed3Desc">外側の基準ではなく、その日の体調や心の電池残量に合わせて、心地よいリズムを選びます。</p>
                     </div>
                     <div class="seed-item">
-                      <h5>④ 安心できる環境をととのえる<span class="seed-sub">［環境制御力］</span></h5>
-                      <p>家計の見通しづくりや思考を休めるひとときを通して、お金や心のまわりに静かな安心感を取り戻します。</p>
+                      <h5 data-i18n-html="seed4Title">④ 安心できる環境をととのえる<span class="seed-sub">［環境制御力］</span></h5>
+                      <p data-i18n="seed4Desc">家計の見通しづくりや思考を休めるひとときを通して、お金や心のまわりに静かな安心感を取り戻します。</p>
                     </div>
                     <div class="seed-item">
-                      <h5>⑤ 今日の小さな意味に気づく<span class="seed-sub">［人生の目的］</span></h5>
-                      <p>数字やタスクに追われるのではなく、「今日、何にほっとしたか」「何を大切にしたいか」に気づきます。</p>
+                      <h5 data-i18n-html="seed5Title">⑤ 今日の小さな意味に気づく<span class="seed-sub">［人生の目的］</span></h5>
+                      <p data-i18n="seed5Desc">数字やタスクに追われるのではなく、「今日、何にほっとしたか」「何を大切にしたいか」に気づきます。</p>
                     </div>
                     <div class="seed-item">
-                      <h5>⑥ ゆっくり変わる自分を知る<span class="seed-sub">［個人的成長］</span></h5>
-                      <p>誰かと競うのではなく、「昨日より少し心が軽くなった」という静かな変化を重ねていきます。</p>
+                      <h5 data-i18n-html="seed6Title">⑥ ゆっくり変わる自分を知る<span class="seed-sub">［個人的成長］</span></h5>
+                      <p data-i18n="seed6Desc">誰かと競うのではなく、「昨日より少し心が軽くなった」という静かな変化を重ねていきます。</p>
                     </div>
                   </div>
 
-                  <p class="scroll-closing">
+                  <p class="scroll-closing" data-i18n-html="scrollClosing">
                     何ができなくても、ただそこに在るだけでいい。<br />
                     毎日の中でふっと深呼吸して、「大丈夫、私にはちゃんと価値がある」と思い出せる場所でありたいと願っています。
                   </p>
@@ -1686,7 +1716,7 @@
         <div class="section-head reveal">
           <div class="section-title-row">
             <span class="cedar-line" aria-hidden="true"></span>
-            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>おしながき<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span><span data-i18n="menuHeading">おしながき</span><span class="blossom-dot" aria-hidden="true"></span></h2>
             <span class="cedar-line right" aria-hidden="true"></span>
           </div>
         </div>
@@ -1698,10 +1728,10 @@
               <img src="images/menu-note.png" alt="和紙のお便り" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/menu-note.png</div>
             </div>
-            <span class="menu-label">モカとラテのお便り・note</span>
-            <h3 class="menu-title">お便り</h3>
-            <p class="menu-desc">日々の気づきやものづくりの想いを、ゆっくり読めます。</p>
-            <a data-config="noteUrl" href="https://note.com/mokalatte_couple" target="_blank" rel="noopener" class="btn btn-outline btn-sm">お便りをめくる</a>
+            <span class="menu-label" data-i18n="menuNoteLabel">モカとラテのお便り・note</span>
+            <h3 class="menu-title" data-i18n="menuNoteTitle">お便り</h3>
+            <p class="menu-desc" data-i18n="menuNoteDesc">日々の気づきやものづくりの想いを、ゆっくり読めます。</p>
+            <a data-config="noteUrl" href="https://note.com/mokalatte_couple" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-i18n="menuNoteBtn">お便りをめくる</a>
           </div>
 
           <!-- マシュマロ -->
@@ -1710,10 +1740,28 @@
               <img src="images/menu-marshmallow.png" alt="座布団で眠るマシュマロ" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/menu-marshmallow.png</div>
             </div>
-            <span class="menu-label">ただマシュマロをなでるだけ</span>
-            <h3 class="menu-title">マシュマロ</h3>
-            <p class="menu-desc">おしゃべりする元気もない夜に、そっとなでるだけの場所です。</p>
-            <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener" class="btn btn-aitetsu btn-sm">なでにいく</a>
+            <span class="menu-label" data-i18n="menuMarshLabel">ただマシュマロをなでるだけ</span>
+            <h3 class="menu-title" data-i18n="menuMarshTitle">マシュマロ</h3>
+            <p class="menu-desc" data-i18n="menuMarshDesc">おしゃべりする元気もない夜に、そっとなでるだけの場所です。</p>
+            <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener" class="btn btn-aitetsu btn-sm" data-i18n="menuMarshBtn">なでにいく</a>
+          </div>
+
+          <!-- 一杯カード（新規追加） -->
+          <div class="menu-card">
+            <div class="menu-icon-wrap is-ippai-fallback">
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="36" fill="#ECE4D2" stroke="#B6895B" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M24 38c0 12 6 20 16 20s16-8 16-20H24Z" fill="#FFFDF7" stroke="#6F4E37" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M56 41c5 0 7 3 7 6.5S60 54 55 54" stroke="#6F4E37" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="40" cy="38" rx="16" ry="3.5" fill="#B6895B" fill-opacity="0.35" stroke="#6F4E37" stroke-width="1.5"/>
+                <path d="M33 28c0-3 2-4 2-7M40 26c0-3 2-4 2-7M47 28c0-3 2-4 2-7" stroke="#8A9B76" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="20" y="59" width="40" height="4" rx="2" fill="#B6895B"/>
+              </svg>
+            </div>
+            <span class="menu-label" data-i18n="menuIppaiLabel">お疲れさまの一杯カード</span>
+            <h3 class="menu-title" data-i18n="menuIppaiTitle">一杯カード</h3>
+            <p class="menu-desc" data-i18n="menuIppaiDesc">大切な誰かへ、温かい一杯とひと言をそっとおすそわけできます。</p>
+            <a data-config="ippaiCardUrl" href="https://hidamari-mokalatte.github.io/ippai-card/" target="_blank" rel="noopener" class="btn btn-matsuba btn-sm" data-i18n="menuIppaiBtn">カードを贈る</a>
           </div>
 
           <!-- アトリエ -->
@@ -1722,10 +1770,10 @@
               <img src="images/menu-atelier.png" alt="文机と筆のアトリエ" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/menu-atelier.png</div>
             </div>
-            <span class="menu-label">ひだまりアトリエ</span>
-            <h3 class="menu-title">アトリエ</h3>
-            <p class="menu-desc">アプリ『ひだまりモカラテOS』を一緒に育てる静かな開発室です。</p>
-            <a href="#atelier" class="btn btn-outline btn-sm">案内を見る</a>
+            <span class="menu-label" data-i18n="menuAtelierLabel">ひだまりアトリエ</span>
+            <h3 class="menu-title" data-i18n="menuAtelierTitle">アトリエ</h3>
+            <p class="menu-desc" data-i18n="menuAtelierDesc">アプリ『ひだまりモカラテOS』を一緒に育てる静かな開発室です。</p>
+            <a href="#atelier" class="btn btn-outline btn-sm" data-i18n="menuAtelierBtn">案内を見る</a>
           </div>
 
           <!-- スタンプ -->
@@ -1734,10 +1782,10 @@
               <img src="images/menu-stamp.png" alt="桜の絵馬のLINEスタンプ" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/menu-stamp.png</div>
             </div>
-            <span class="menu-label">LINEスタンプ</span>
-            <h3 class="menu-title">スタンプ</h3>
-            <p class="menu-desc">毎日のやり取りにそっと添えられる、やさしいスタンプたち。</p>
-            <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener" class="btn btn-outline btn-sm">見てみる</a>
+            <span class="menu-label" data-i18n="menuStampLabel">LINEスタンプ</span>
+            <h3 class="menu-title" data-i18n="menuStampTitle">スタンプ</h3>
+            <p class="menu-desc" data-i18n="menuStampDesc">毎日のやり取りにそっと添えられる、やさしいスタンプたち。</p>
+            <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-i18n="menuStampBtn">見てみる</a>
           </div>
         </div>
       </div>
@@ -1751,10 +1799,10 @@
         <div class="section-head reveal">
           <div class="section-title-row">
             <span class="cedar-line" aria-hidden="true"></span>
-            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>今日のお茶診断<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span><span data-i18n="diagHeading">今日のお茶診断</span><span class="blossom-dot" aria-hidden="true"></span></h2>
             <span class="cedar-line right" aria-hidden="true"></span>
           </div>
-          <p class="section-sub">三つの問いに答えて、今のこころに合う一服を。</p>
+          <p class="section-sub" data-i18n="diagSub">三つの問いに答えて、今のこころに合う一服を。</p>
         </div>
 
         <div class="quiz-outer reveal">
@@ -1765,8 +1813,8 @@
                 <img src="images/tea-diagnosis.png" alt="湯呑みと急須と和菓子" onerror="this.closest('.img-slot').classList.add('is-missing')">
                 <div class="missing-label">images/tea-diagnosis.png</div>
               </div>
-              <p style="margin: 0 0 22px; font-size: 0.94rem;">肩の力を抜いて、今の気持ちに近いものをえらんでくださいね。</p>
-              <button type="button" class="btn btn-aitetsu" id="quizStartBtn">一服えらぶ</button>
+              <p style="margin: 0 0 22px; font-size: 0.94rem;" data-i18n="diagStartLead">肩の力を抜いて、今の気持ちに近いものをえらんでくださいね。</p>
+              <button type="button" class="btn btn-aitetsu" id="quizStartBtn" data-i18n="diagStartBtn">一服えらぶ</button>
             </div>
 
             <!-- 質問画面 -->
@@ -1775,7 +1823,7 @@
               <h3 class="quiz-question" id="quizQuestionText">問い</h3>
               <div class="quiz-choices" id="quizChoices"></div>
               <div class="quiz-back">
-                <button type="button" class="quiz-back-btn" id="quizBackBtn">ひとつ戻る</button>
+                <button type="button" class="quiz-back-btn" id="quizBackBtn" data-i18n="diagBackBtn">ひとつ戻る</button>
               </div>
             </div>
 
@@ -1785,18 +1833,19 @@
                 <img id="resultImg" src="images/moka.jpg" alt="" onerror="this.closest('.img-slot').classList.add('is-missing')">
                 <div class="missing-label" id="resultMissingLabel"></div>
               </div>
-              <span class="result-kicker">今のこころに合う一服</span>
+              <span class="result-kicker" data-i18n="diagResultKicker">今のこころに合う一服</span>
               <h3 class="result-name" id="resultName">お茶の名前</h3>
               <p class="result-desc" id="resultDesc">説明</p>
 
               <div class="omamori-box">
-                <div class="omamori-label">今日のお守り言葉</div>
+                <div class="omamori-label" data-i18n="diagOmamoriLabel">今日のお守り言葉</div>
                 <p class="omamori-text" id="resultOmamori">お守り言葉</p>
               </div>
 
               <div class="result-actions">
                 <a href="#menu" class="btn btn-matsuba" id="resultActionBtn">おすすめへ</a>
-                <button type="button" class="btn btn-outline btn-sm" id="quizRestartBtn">もう一度えらぶ</button>
+                <a data-config="ippaiCardUrl" href="https://hidamari-mokalatte.github.io/ippai-card/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-i18n="diagSendIppaiBtn">この温もりをカードで贈る</a>
+                <button type="button" class="btn btn-outline btn-sm" id="quizRestartBtn" data-i18n="diagRestartBtn">もう一度えらぶ</button>
               </div>
             </div>
           </div>
@@ -1812,10 +1861,10 @@
         <div class="section-head reveal">
           <div class="section-title-row">
             <span class="cedar-line" aria-hidden="true"></span>
-            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>なかま<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span><span data-i18n="membersHeading">なかま</span><span class="blossom-dot" aria-hidden="true"></span></h2>
             <span class="cedar-line right" aria-hidden="true"></span>
           </div>
-          <p class="section-sub">この庵のあるじたち</p>
+          <p class="section-sub" data-i18n="membersSub">この庵のあるじたち</p>
         </div>
 
         <div class="members-grid reveal">
@@ -1824,9 +1873,9 @@
               <img src="images/moka.jpg" alt="丸メガネと藍の羽織のモカ" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/moka.jpg</div>
             </div>
-            <h3 class="member-name">モカ</h3>
-            <p class="member-role">丸メガネと藍の羽織</p>
-            <p class="member-desc">行動力と直感の担当。つまずいた日もひと息ついて、次への小さな一歩を見つけるのが得意。</p>
+            <h3 class="member-name" data-i18n="mokaName">モカ</h3>
+            <p class="member-role" data-i18n="mokaRole">丸メガネと藍の羽織</p>
+            <p class="member-desc" data-i18n="mokaDesc">行動力と直感の担当。つまずいた日もひと息ついて、次への小さな一歩を見つけるのが得意。</p>
           </div>
 
           <div class="member-card">
@@ -1834,9 +1883,9 @@
               <img src="images/latte.jpg" alt="片耳リボンと桜色の着物のラテ" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/latte.jpg</div>
             </div>
-            <h3 class="member-name">ラテ</h3>
-            <p class="member-role">片耳リボンと桜色の着物</p>
-            <p class="member-desc">繊細な心で寄り添うケアの担当。「あなたも大事、私も大事」を少しずつ練習中。</p>
+            <h3 class="member-name" data-i18n="latteName">ラテ</h3>
+            <p class="member-role" data-i18n="latteRole">片耳リボンと桜色の着物</p>
+            <p class="member-desc" data-i18n="latteDesc">繊細な心で寄り添うケアの担当。「あなたも大事、私も大事」を少しずつ練習中。</p>
           </div>
 
           <div class="member-card">
@@ -1844,9 +1893,9 @@
               <img src="images/marshmallow.jpg" alt="茶トラ猫のマシュマロ" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/marshmallow.jpg</div>
             </div>
-            <h3 class="member-name">マシュマロ</h3>
-            <p class="member-role">茶トラ猫</p>
-            <p class="member-desc">何も足さず何も引かず、ただそこにいてすべてを受け止めてくれる存在。</p>
+            <h3 class="member-name" data-i18n="marshName">マシュマロ</h3>
+            <p class="member-role" data-i18n="marshRole">茶トラ猫</p>
+            <p class="member-desc" data-i18n="marshDesc">何も足さず何も引かず、ただそこにいてすべてを受け止めてくれる存在。</p>
           </div>
 
           <div class="member-card">
@@ -1854,9 +1903,9 @@
               <img src="images/scone.jpg" alt="松葉色の羽織のビーバー、スコーンさん" onerror="this.closest('.img-slot').classList.add('is-missing')">
               <div class="missing-label">images/scone.jpg</div>
             </div>
-            <h3 class="member-name">スコーンさん</h3>
-            <p class="member-role">松葉色の羽織のビーバー</p>
-            <p class="member-desc">絡まった「事実」と「思い込み」を静かに切り分けてくれる案内人。</p>
+            <h3 class="member-name" data-i18n="sconeName">スコーンさん</h3>
+            <p class="member-role" data-i18n="sconeRole">松葉色の羽織のビーバー</p>
+            <p class="member-desc" data-i18n="sconeDesc">絡まった「事実」と「思い込み」を静かに切り分けてくれる案内人。</p>
           </div>
         </div>
       </div>
@@ -1870,53 +1919,53 @@
         <div class="section-head reveal">
           <div class="section-title-row">
             <span class="cedar-line" aria-hidden="true"></span>
-            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span>ひだまりアトリエ<span class="blossom-dot" aria-hidden="true"></span></h2>
+            <h2 class="section-title"><span class="blossom-dot" aria-hidden="true"></span><span data-i18n="atelierHeading">ひだまりアトリエ</span><span class="blossom-dot" aria-hidden="true"></span></h2>
             <span class="cedar-line right" aria-hidden="true"></span>
           </div>
-          <p class="section-sub">準備中のアプリ『ひだまりモカラテOS』の4つのお部屋</p>
+          <p class="section-sub" data-i18n="atelierSub">準備中のアプリ『ひだまりモカラテOS』の4つのお部屋</p>
         </div>
 
         <div class="os-intro-grid reveal">
           <div class="os-room-card">
-            <h3>① モカラテ家計簿</h3>
-            <p>お金の不安を少しずつ減らしながら、「今日、何に幸せを感じたか」に気づくための家計簿。</p>
+            <h3 data-i18n="os1Title">① モカラテ家計簿</h3>
+            <p data-i18n="os1Desc">お金の不安を少しずつ減らしながら、「今日、何に幸せを感じたか」に気づくための家計簿。</p>
           </div>
           <div class="os-room-card">
-            <h3>② ひだまりチャット</h3>
-            <p>正解を押しつけず、否定しない対話を通して、自分の心の状態にそっと気づける場所。</p>
+            <h3 data-i18n="os2Title">② ひだまりチャット</h3>
+            <p data-i18n="os2Desc">正解を押しつけず、否定しない対話を通して、自分の心の状態にそっと気づける場所。</p>
           </div>
           <div class="os-room-card">
-            <h3>③ ひだまり黒板 ＆ バーチャルヨガ</h3>
-            <p>言葉にしなくても、同じ空の下で誰かと深呼吸できる静かな空間。</p>
+            <h3 data-i18n="os3Title">③ ひだまり黒板 ＆ バーチャルヨガ</h3>
+            <p data-i18n="os3Desc">言葉にしなくても、同じ空の下で誰かと深呼吸できる静かな空間。</p>
           </div>
           <div class="os-room-card">
-            <h3>④ 所作 モカとラテの優しい日々のたしなみ</h3>
-            <p>品格・ユーダイモニア：誠実さ・おもてなし・おかげさまを静かにたしなむ。</p>
+            <h3 data-i18n="os4Title">④ 所作 モカとラテの優しい日々のたしなみ</h3>
+            <p data-i18n="os4Desc">品格・ユーダイモニア：誠実さ・おもてなし・おかげさまを静かにたしなむ。</p>
           </div>
         </div>
 
         <div class="atelier-box reveal">
           <div class="atelier-head">
-            <h3>LINEオープンチャット<br />『モカとラテのひだまりアトリエ』</h3>
-            <p>ここは、雑談サロンではありません。アプリを一緒に育てる静かな開発室です。</p>
+            <h3 data-i18n-html="atelierBoxTitle">LINEオープンチャット<br />『モカとラテのひだまりアトリエ』</h3>
+            <p data-i18n="atelierBoxSub">ここは、雑談サロンではありません。アプリを一緒に育てる静かな開発室です。</p>
           </div>
 
           <div class="atelier-cols">
             <div class="atelier-panel">
-              <h4>ここは、雑談サロンではありません</h4>
+              <h4 data-i18n="atelierCol1Title">ここは、雑談サロンではありません</h4>
               <ul>
-                <li>雑談やあいさつは基本的に不要</li>
-                <li>通知はオフのままで大丈夫</li>
-                <li>メッセージへの返信義務なし</li>
+                <li data-i18n="atelierCol1Li1">雑談やあいさつは基本的に不要</li>
+                <li data-i18n="atelierCol1Li2">通知はオフのままで大丈夫</li>
+                <li data-i18n="atelierCol1Li3">メッセージへの返信義務なし</li>
               </ul>
             </div>
 
             <div class="atelier-panel">
-              <h4>アトリエでの3つの過ごし方</h4>
+              <h4 data-i18n="atelierCol2Title">アトリエでの3つの過ごし方</h4>
               <ol>
-                <li>読むだけ［ROM専］でそっと見守る</li>
-                <li>2択アンケートにポチッと参加</li>
-                <li>先行テスターでひと足先に試す</li>
+                <li data-i18n="atelierCol2Li1">読むだけ［ROM専］でそっと見守る</li>
+                <li data-i18n="atelierCol2Li2">2択アンケートにポチッと参加</li>
+                <li data-i18n="atelierCol2Li3">先行テスターでひと足先に試す</li>
               </ol>
             </div>
           </div>
@@ -1924,43 +1973,43 @@
           <div class="qa-list">
             <details class="qa-item">
               <summary>
-                <span>本名や普段のLINEは見えますか？</span>
+                <span data-i18n="qa1Q">本名や普段のLINEは見えますか？</span>
                 <span class="qa-plus" aria-hidden="true">＋</span>
               </summary>
-              <p class="qa-answer">見えません。オープンチャット専用のお好きなニックネームとアイコンで参加できます。</p>
+              <p class="qa-answer" data-i18n="qa1A">見えません。オープンチャット専用のお好きなニックネームとアイコンで参加できます。</p>
             </details>
             <details class="qa-item">
               <summary>
-                <span>頻繁に見に行けなくても大丈夫ですか？</span>
+                <span data-i18n="qa2Q">頻繁に見に行けなくても大丈夫ですか？</span>
                 <span class="qa-plus" aria-hidden="true">＋</span>
               </summary>
-              <p class="qa-answer">大丈夫です。心が落ち着いたときや、気が向いたときだけのぞいてみてください。</p>
+              <p class="qa-answer" data-i18n="qa2A">大丈夫です。心が落ち着いたときや、気が向いたときだけのぞいてみてください。</p>
             </details>
             <details class="qa-item">
               <summary>
-                <span>途中で退出したくなったら？</span>
+                <span data-i18n="qa3Q">途中で退出したくなったら？</span>
                 <span class="qa-plus" aria-hidden="true">＋</span>
               </summary>
-              <p class="qa-answer">あいさつなしで、いつでも静かに退出していただいて大丈夫です。</p>
+              <p class="qa-answer" data-i18n="qa3A">あいさつなしで、いつでも静かに退出していただいて大丈夫です。</p>
             </details>
           </div>
 
           <div class="code-box">
-            <p class="code-note">入り口の小さな合言葉（参加コード）</p>
+            <p class="code-note" data-i18n="codeNote">入り口の小さな合言葉（参加コード）</p>
             <div class="code-row">
               <span class="code-value" id="joinCodeText">hidamari</span>
-              <button type="button" class="copy-btn" id="copyCodeBtn">コピー</button>
+              <button type="button" class="copy-btn" id="copyCodeBtn" data-i18n="copyBtn">コピー</button>
             </div>
           </div>
 
           <div class="atelier-actions">
-            <a data-config="noteIntroUrl" href="https://note.com/mokalatte_couple/n/nb70fdc835866" target="_blank" rel="noopener" class="btn btn-outline">案内記事をよむ（note）</a>
-            <a data-config="openChatUrl" href="https://line.me/ti/g2/2X0sUcmlhh4R8xx-UTesKCplXbZVQd49ENMvjA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener" class="btn btn-aitetsu">アトリエの扉をひらく</a>
+            <a data-config="noteIntroUrl" href="https://note.com/mokalatte_couple/n/nb70fdc835866" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="atelierBtnNote">案内記事をよむ（note）</a>
+            <a data-config="openChatUrl" href="https://line.me/ti/g2/2X0sUcmlhh4R8xx-UTesKCplXbZVQd49ENMvjA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener" class="btn btn-aitetsu" data-i18n="atelierBtnOpen">アトリエの扉をひらく</a>
           </div>
 
           <p class="atelier-gentle-note">
-            まだ少し緊張するな、という方は →
-            <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener">マシュマロをなでに行く</a>
+            <span data-i18n="gentleNotePrefix">まだ少し緊張するな、という方は →</span>
+            <a data-config="marshmallowUrl" href="https://hidamari-mokalatte.github.io/marshmallow-pet/" target="_blank" rel="noopener" data-i18n="gentleNoteLink">マシュマロをなでに行く</a>
           </p>
         </div>
       </div>
@@ -1983,10 +2032,10 @@
         <a data-config="threadsUrl" href="https://www.threads.com/@mokalatte_couple" target="_blank" rel="noopener">Threads</a>
         <a data-config="noteUrl" href="https://note.com/mokalatte_couple" target="_blank" rel="noopener">note</a>
         <a data-config="litlinkUrl" href="https://lit.link/eda9f120-5c3e-45ad-b4aa-96e3b20bd150" target="_blank" rel="noopener">Lit.link</a>
-        <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener">LINEスタンプ</a>
+        <a data-config="stampUrl" href="https://line.me/S/shop/sticker/author/5884079" target="_blank" rel="noopener" data-i18n="footerStamp">LINEスタンプ</a>
       </div>
 
-      <p class="footer-copy">© ひだまり庵モカラテ</p>
+      <p class="footer-copy" data-i18n="footerCopy">© ひだまり庵モカラテ</p>
     </div>
   </footer>
 
@@ -1994,10 +2043,384 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ============================================================
-       JavaScript
+       JavaScript（JP / EN 多言語切り替え・お茶診断・巻物・コピー）
   ============================================================ -->
   <script>
     (function () {
+      // ------------------------------------------------------------
+      // 多言語辞書（JP / EN）
+      // ------------------------------------------------------------
+      const I18N = {
+        ja: {
+          pageTitle: "ひだまり庵モカラテ｜静かに満ちて、ここに在る。",
+          brandName: "ひだまり庵モカラテ",
+          navConcept: "想い",
+          navDiagnosis: "お茶診断",
+          navMenu: "おしながき",
+          navMembers: "なかま",
+          navAtelier: "アトリエ",
+          heroTitle: "静かに満ちて、<br />ここに在る。",
+          heroSub: "古き良きぬくもりに包まれる、<br />心の小さな居場所。",
+          heroBtnPet: "マシュマロをなでる",
+          heroBtnTea: "今日のお茶診断",
+          heroBtnIppai: "一杯カードを贈る",
+          conceptHeading: "想い",
+          conceptLead: "静かに満ちて、ここに在る。",
+          conceptP1: "世の中がどんどん早くなって、便利なものや楽しいことがすぐに手に入る時代。",
+          conceptP2: "それでも、ふと静かになった夜に「自分はこれでいいのかな」「ちゃんと歩けているのかな」と、心もとなくなることはありませんか。",
+          conceptP3: "ここは、誰かと競う場所でも、急いで変わる場所でもありません。",
+          conceptP4: "引き戸を開けて、あたたかいお茶を一服。誠実に今日を過ごした自分を「おかげさま」「どうにかなる」と労いながら、本来の自分らしい心地よさへ帰っていく小さな居場所です。",
+          conceptP5: "モカ・ラテ・マシュマロと、いつでもお待ちしています。",
+          scrollTitle: "心にそっと、しまう話",
+          scrollSub: "もうすこし、ゆっくり読んでみたい方へ",
+          scrollOpenBtn: "巻物をひらく",
+          scrollCloseBtn: "巻物をとじる",
+          scrollH4A: "二つのしあわせと、大切にしたい「古き良き心」",
+          scrollPA1: "日々の心地よさには、二つのかたちがあると言われます。<br />ひとつは、おいしいものや便利さに出会ったときの明るさ（<strong>ヘドニア</strong>）。<br />もうひとつは、派手ではないけれど「自分らしく在るな」「心が静かに満ちているな」と奥に残るしあわせ（<strong>ユーダイモニア</strong>）。",
+          scrollPA2: "ユーダイモニアは、古代ギリシャの哲学者アリストテレスが説いた言葉で、「良い精霊とともに在る」という意味が込められています。一時的な浮き沈みではなく、本来の自分の良さを大切にしながら納得して生きる、静かで持続的な幸福感です。",
+          ethosQuote: "私たちは、そんな「静かに満ちるしあわせ」が、むかしから大切にされてきた古き良き暮らしの知恵と重なり合っていると感じています。<br /><br /><strong>丁寧な挨拶を交わすこと。<br />小さな約束や誠実さを守ること。<br />自分も相手も、同じように敬うこと。<br />「ありがとう」「おかげさま」を忘れないこと。</strong>",
+          scrollH4B: "『ひだまりモカラテOS』で育む、6つのたいせつな種",
+          seed1Title: "① そのままの自分でいい<span class=\"seed-sub\">［自己受容］</span>",
+          seed1Desc: "うまくいかない日も、つけ忘れた日も、責めずにそっとひと息。今の自分をありのまま受け止めます。",
+          seed2Title: "② やさしくつながる<span class=\"seed-sub\">［他者とのポジティブな関係］</span>",
+          seed2Desc: "比較や評価から少し離れ、穏やかな気配や小さな感謝の循環の中で、安心してつながります。",
+          seed3Title: "③ 自分のペースを選ぶ<span class=\"seed-sub\">［自律性］</span>",
+          seed3Desc: "外側の基準ではなく、その日の体調や心の電池残量に合わせて、心地よいリズムを選びます。",
+          seed4Title: "④ 安心できる環境をととのえる<span class=\"seed-sub\">［環境制御力］</span>",
+          seed4Desc: "家計の見通しづくりや思考を休めるひとときを通して、お金や心のまわりに静かな安心感を取り戻します。",
+          seed5Title: "⑤ 今日の小さな意味に気づく<span class=\"seed-sub\">［人生の目的］</span>",
+          seed5Desc: "数字やタスクに追われるのではなく、「今日、何にほっとしたか」「何を大切にしたいか」に気づきます。",
+          seed6Title: "⑥ ゆっくり変わる自分を知る<span class=\"seed-sub\">［個人的成長］</span>",
+          seed6Desc: "誰かと競うのではなく、「昨日より少し心が軽くなった」という静かな変化を重ねていきます。",
+          scrollClosing: "何ができなくても、ただそこに在るだけでいい。<br />毎日の中でふっと深呼吸して、「大丈夫、私にはちゃんと価値がある」と思い出せる場所でありたいと願っています。",
+          menuHeading: "おしながき",
+          menuNoteLabel: "モカとラテのお便り・note",
+          menuNoteTitle: "お便り",
+          menuNoteDesc: "日々の気づきやものづくりの想いを、ゆっくり読めます。",
+          menuNoteBtn: "お便りをめくる",
+          menuMarshLabel: "ただマシュマロをなでるだけ",
+          menuMarshTitle: "マシュマロ",
+          menuMarshDesc: "おしゃべりする元気もない夜に、そっとなでるだけの場所です。",
+          menuMarshBtn: "なでにいく",
+          menuIppaiLabel: "お疲れさまの一杯カード",
+          menuIppaiTitle: "一杯カード",
+          menuIppaiDesc: "大切な誰かへ、温かい一杯とひと言をそっとおすそわけできます。",
+          menuIppaiBtn: "カードを贈る",
+          menuAtelierLabel: "ひだまりアトリエ",
+          menuAtelierTitle: "アトリエ",
+          menuAtelierDesc: "アプリ『ひだまりモカラテOS』を一緒に育てる静かな開発室です。",
+          menuAtelierBtn: "案内を見る",
+          menuStampLabel: "LINEスタンプ",
+          menuStampTitle: "スタンプ",
+          menuStampDesc: "毎日のやり取りにそっと添えられる、やさしいスタンプたち。",
+          menuStampBtn: "見てみる",
+          diagHeading: "今日のお茶診断",
+          diagSub: "三つの問いに答えて、今のこころに合う一服を。",
+          diagStartLead: "肩の力を抜いて、今の気持ちに近いものをえらんでくださいね。",
+          diagStartBtn: "一服えらぶ",
+          diagBackBtn: "ひとつ戻る",
+          diagResultKicker: "今のこころに合う一服",
+          diagOmamoriLabel: "今日のお守り言葉",
+          diagSendIppaiBtn: "この温もりをカードで贈る",
+          diagRestartBtn: "もう一度えらぶ",
+          membersHeading: "なかま",
+          membersSub: "この庵のあるじたち",
+          mokaName: "モカ",
+          mokaRole: "丸メガネと藍の羽織",
+          mokaDesc: "行動力と直感の担当。つまずいた日もひと息ついて、次への小さな一歩を見つけるのが得意。",
+          latteName: "ラテ",
+          latteRole: "片耳リボンと桜色の着物",
+          latteDesc: "繊細な心で寄り添うケアの担当。「あなたも大事、私も大事」を少しずつ練習中。",
+          marshName: "マシュマロ",
+          marshRole: "茶トラ猫",
+          marshDesc: "何も足さず何も引かず、ただそこにいてすべてを受け止めてくれる存在。",
+          sconeName: "スコーンさん",
+          sconeRole: "松葉色の羽織のビーバー",
+          sconeDesc: "絡まった「事実」と「思い込み」を静かに切り分けてくれる案内人。",
+          atelierHeading: "ひだまりアトリエ",
+          atelierSub: "準備中のアプリ『ひだまりモカラテOS』の4つのお部屋",
+          os1Title: "① モカラテ家計簿",
+          os1Desc: "お金の不安を少しずつ減らしながら、「今日、何に幸せを感じたか」に気づくための家計簿。",
+          os2Title: "② ひだまりチャット",
+          os2Desc: "正解を押しつけず、否定しない対話を通して、自分の心の状態にそっと気づける場所。",
+          os3Title: "③ ひだまり黒板 ＆ バーチャルヨガ",
+          os3Desc: "言葉にしなくても、同じ空の下で誰かと深呼吸できる静かな空間。",
+          os4Title: "④ 所作 モカとラテの優しい日々のたしなみ",
+          os4Desc: "品格・ユーダイモニア：誠実さ・おもてなし・おかげさまを静かにたしなむ。",
+          atelierBoxTitle: "LINEオープンチャット<br />『モカとラテのひだまりアトリエ』",
+          atelierBoxSub: "ここは、雑談サロンではありません。アプリを一緒に育てる静かな開発室です。",
+          atelierCol1Title: "ここは、雑談サロンではありません",
+          atelierCol1Li1: "雑談やあいさつは基本的に不要",
+          atelierCol1Li2: "通知はオフのままで大丈夫",
+          atelierCol1Li3: "メッセージへの返信義務なし",
+          atelierCol2Title: "アトリエでの3つの過ごし方",
+          atelierCol2Li1: "読むだけ［ROM専］でそっと見守る",
+          atelierCol2Li2: "2択アンケートにポチッと参加",
+          atelierCol2Li3: "先行テスターでひと足先に試す",
+          qa1Q: "本名や普段のLINEは見えますか？",
+          qa1A: "見えません。オープンチャット専用のお好きなニックネームとアイコンで参加できます。",
+          qa2Q: "頻繁に見に行けなくても大丈夫ですか？",
+          qa2A: "大丈夫です。心が落ち着いたときや、気が向いたときだけのぞいてみてください。",
+          qa3Q: "途中で退出したくなったら？",
+          qa3A: "あいさつなしで、いつでも静かに退出していただいて大丈夫です。",
+          codeNote: "入り口の小さな合言葉（参加コード）",
+          copyBtn: "コピー",
+          copiedBtn: "コピーしました",
+          atelierBtnNote: "案内記事をよむ（note）",
+          atelierBtnOpen: "アトリエの扉をひらく",
+          gentleNotePrefix: "まだ少し緊張するな、という方は →",
+          gentleNoteLink: "マシュマロをなでに行く",
+          footerStamp: "LINEスタンプ",
+          footerCopy: "© ひだまり庵モカラテ",
+          toastPreparing: "ただいま準備中です。もうしばらくお待ちくださいね。",
+          toastPreparingOpenChat: "ただいま準備中です（SITE_CONFIG.openChatUrl にURLを登録してください）。",
+          toastCopied: "コピーしました",
+          toastCodeFallback: "参加コードは「{code}」です",
+          stepLabels: ["一問目 / 三問", "二問目 / 三問", "三問目 / 三問"],
+          questions: [
+            {
+              text: "今のあたまの中は？",
+              choices: [
+                { label: "静かにお散歩中", score: { moka: 2 } },
+                { label: "少しだけ風がある（迷いがある）", score: { scone: 2 } },
+                { label: "考えごとがいっぱい", score: { latte: 1, marshmallow: 1 } }
+              ]
+            },
+            {
+              text: "いま一番ほしいのは？",
+              choices: [
+                { label: "背すじが整う、小さな一歩", score: { moka: 2 } },
+                { label: "あたたかい安心感", score: { latte: 2 } },
+                { label: "何もしない静かな余白", score: { marshmallow: 2 } },
+                { label: "絡まったものをほどく時間", score: { scone: 2 } }
+              ]
+            },
+            {
+              text: "今日のじぶんは？",
+              choices: [
+                { label: "よくがんばった！", score: { moka: 1, latte: 1 } },
+                { label: "まあまあ、ぼちぼち", score: { scone: 1, latte: 1 } },
+                { label: "もう電池が切れそう…", score: { marshmallow: 2 } }
+              ]
+            }
+          ],
+          results: {
+            moka: {
+              name: "煎茶（モカ）",
+              desc: "失敗も「どうにかなる」と流して、背すじをすっと整える一服。",
+              omamori: "「少しドジでも、ここまで歩んだ今日に花まる。」",
+              actionLabel: "お便りをめくる"
+            },
+            latte: {
+              name: "桜湯（ラテ）",
+              desc: "気を張りつめた心をゆるめ、「私も大事、あなたも大事」に戻る一服。",
+              omamori: "「まず、あなた自身の心にいちばん優しいお湯をそそいで。」",
+              actionLabel: "マシュマロをなでる"
+            },
+            marshmallow: {
+              name: "あたたかい白湯・ほうじ茶（マシュマロ）",
+              desc: "今日は何もしなくて100点満点。まずはマシュマロをなでにいく一服。",
+              omamori: "「今日もここまで過ごせただけで、100点満点だよ。」",
+              actionLabel: "マシュマロをなでる"
+            },
+            scone: {
+              name: "黒豆茶（スコーンさん）",
+              desc: "絡まった事実と思い込みを静かにほどく、落ち着いた一服。",
+              omamori: "「ひとつずつ並べ直せば、きっと大丈夫が見えてくる。」",
+              actionLabel: "お便りをめくる"
+            }
+          }
+        },
+        en: {
+          pageTitle: "Hidamari-an Mokalatte | Quietly Full, Simply Here.",
+          brandName: "Hidamari-an Mokalatte",
+          navConcept: "Story",
+          navDiagnosis: "Tea Match",
+          navMenu: "Menu",
+          navMembers: "Friends",
+          navAtelier: "Atelier",
+          heroTitle: "Quietly full,<br />simply here.",
+          heroSub: "A small refuge for the heart,<br />wrapped in gentle, timeless warmth.",
+          heroBtnPet: "Pet Marshmallow",
+          heroBtnTea: "Today's Tea Match",
+          heroBtnIppai: "Send a Warm Cup Card",
+          conceptHeading: "Our Story",
+          conceptLead: "Quietly full, simply here.",
+          conceptP1: "The world moves faster every day, making convenience and quick pleasures easy to reach.",
+          conceptP2: "Yet in the quiet of the night, do you ever wonder, \"Am I doing okay?\" or \"Am I walking the right path?\"",
+          conceptP3: "This is not a place to compete with others or rush to change.",
+          conceptP4: "Slide open the door and enjoy a warm cup of tea. With gratitude (okagesama) and quiet trust that things will work out, gently return to your own comfortable rhythm.",
+          conceptP5: "Moka, Latte, and Marshmallow are always here waiting for you.",
+          scrollTitle: "A Quiet Note to Keep",
+          scrollSub: "For those who would like to linger a little longer",
+          scrollOpenBtn: "Unroll the Scroll",
+          scrollCloseBtn: "Close the Scroll",
+          scrollH4A: "Two Kinds of Happiness & Timeless Wisdom",
+          scrollPA1: "Comfort in daily life takes two gentle forms.<br />One is the brightness of good food and convenience (<strong>Hedonia</strong>).<br />The other is a quiet, lasting fulfillment—feeling true to yourself and peacefully at ease (<strong>Eudaimonia</strong>).",
+          scrollPA2: "Taught by Aristotle in ancient Greece, Eudaimonia carries the meaning of \"living well with a good spirit.\" Rather than fleeting highs and lows, it is a calm, enduring sense of well-being rooted in sincerity.",
+          ethosQuote: "We believe this quiet fullness echoes the timeless wisdom of everyday Japanese life:<br /><br /><strong>Offering sincere greetings.<br />Keeping small promises with honesty.<br />Respecting both yourself and others equally.<br />Never forgetting \"thank you\" and \"okagesama.\"</strong>",
+          scrollH4B: "Six Seeds Nurtured in \"Hidamari Mokalatte OS\"",
+          seed1Title: "① Just as You Are<span class=\"seed-sub\">[Self-Acceptance]</span>",
+          seed1Desc: "Even on tough days or days you forget to log, pause without blame and accept yourself gently.",
+          seed2Title: "② Gentle Connection<span class=\"seed-sub\">[Positive Relations]</span>",
+          seed2Desc: "Step away from comparison and connect calmly through quiet presence and small gratitude.",
+          seed3Title: "③ Choose Your Own Pace<span class=\"seed-sub\">[Autonomy]</span>",
+          seed3Desc: "Listen to your energy level and health today, choosing a rhythm that feels kind to you.",
+          seed4Title: "④ A Calm Environment<span class=\"seed-sub\">[Environmental Mastery]</span>",
+          seed4Desc: "Restore quiet peace around your money and mind through gentle visibility and restful moments.",
+          seed5Title: "⑤ Notice Small Meanings<span class=\"seed-sub\">[Purpose in Life]</span>",
+          seed5Desc: "Instead of chasing tasks, notice what brought you relief and what truly matters today.",
+          seed6Title: "⑥ Quiet Personal Growth<span class=\"seed-sub\">[Personal Growth]</span>",
+          seed6Desc: "Not competing with anyone—simply noticing that your heart feels a little lighter than yesterday.",
+          scrollClosing: "Even if you cannot accomplish anything, simply being here is enough.<br />We hope this is a place where you can take a deep breath and remember, \"I am okay, and I have value.\"",
+          menuHeading: "Menu",
+          menuNoteLabel: "Letters & Essays (note)",
+          menuNoteTitle: "Letters",
+          menuNoteDesc: "Quiet notes on daily reflections and thoughtful craft.",
+          menuNoteBtn: "Read Letters",
+          menuMarshLabel: "Just Pet Marshmallow",
+          menuMarshTitle: "Marshmallow",
+          menuMarshDesc: "For quiet nights when you have no energy to talk—just gently pet.",
+          menuMarshBtn: "Visit & Pet",
+          menuIppaiLabel: "Warm Cup Sharing Card",
+          menuIppaiTitle: "Cup Card",
+          menuIppaiDesc: "Share a warm cup and a gentle message with someone you care about.",
+          menuIppaiBtn: "Send a Card",
+          menuAtelierLabel: "Hidamari Atelier",
+          menuAtelierTitle: "Atelier",
+          menuAtelierDesc: "Our quiet workshop where we nurture \"Hidamari Mokalatte OS\" together.",
+          menuAtelierBtn: "Learn More",
+          menuStampLabel: "LINE Stickers",
+          menuStampTitle: "Stickers",
+          menuStampDesc: "Gentle stickers to add a touch of warmth to everyday chats.",
+          menuStampBtn: "View Stickers",
+          diagHeading: "Today's Tea Match",
+          diagSub: "Answer three simple questions to find a cup that fits your heart today.",
+          diagStartLead: "Relax your shoulders and choose what feels closest to your mood.",
+          diagStartBtn: "Find My Tea",
+          diagBackBtn: "Go Back",
+          diagResultKicker: "A cup for your heart today",
+          diagOmamoriLabel: "Today's Gentle Reminder",
+          diagSendIppaiBtn: "Share This Warmth via Card",
+          diagRestartBtn: "Try Again",
+          membersHeading: "Friends",
+          membersSub: "The keepers of this quiet retreat",
+          mokaName: "Moka",
+          mokaRole: "Round Glasses & Indigo Haori",
+          mokaDesc: "Full of intuition and action. Even after a stumble, Moka pauses for tea and finds the next small step.",
+          latteName: "Latte",
+          latteRole: "One-Ear Ribbon & Sakura Kimono",
+          latteDesc: "Gentle and caring. Practicing \"you matter, and I matter too\" one quiet step at a time.",
+          marshName: "Marshmallow",
+          marshRole: "Orange Tabby Cat",
+          marshDesc: "Adds nothing, takes nothing away—simply sits beside you and accepts everything warmly.",
+          sconeName: "Scone-san",
+          sconeRole: "Beaver in Pine-Green Haori",
+          sconeDesc: "A calm guide who quietly separates tangled \"facts\" from \"assumptions.\"",
+          atelierHeading: "Hidamari Atelier",
+          atelierSub: "Four rooms of our upcoming app, \"Hidamari Mokalatte OS\"",
+          os1Title: "① Mokalatte Ledger",
+          os1Desc: "A gentle household ledger to ease money worries while noticing what brought you joy today.",
+          os2Title: "② Hidamari Chat",
+          os2Desc: "A non-judgmental space for quiet dialogue that helps you notice how your heart is doing.",
+          os3Title: "③ Blackboard & Virtual Yoga",
+          os3Desc: "A quiet room to breathe deeply with others under the same sky, even without words.",
+          os4Title: "④ Shosa: Gentle Daily Manners",
+          os4Desc: "Grace & Eudaimonia: quietly practicing sincerity, hospitality, and gratitude.",
+          atelierBoxTitle: "LINE OpenChat<br />\"Moka & Latte's Hidamari Atelier\"",
+          atelierBoxSub: "Not a noisy chat room—just a quiet workshop where we grow the app together.",
+          atelierCol1Title: "No pressure, no small talk",
+          atelierCol1Li1: "Casual greetings and small talk are not required",
+          atelierCol1Li2: "Feel free to keep notifications turned off",
+          atelierCol1Li3: "No obligation to reply to any message",
+          atelierCol2Title: "Three quiet ways to spend time",
+          atelierCol2Li1: "Watch quietly in read-only mode",
+          atelierCol2Li2: "Tap simple 2-choice polls",
+          atelierCol2Li3: "Try early builds as a preview tester",
+          qa1Q: "Are my real name or personal LINE visible?",
+          qa1A: "No. You can join with any nickname and icon dedicated to OpenChat.",
+          qa2Q: "Is it okay if I rarely check in?",
+          qa2A: "Of course. Drop by only when your mind feels settled or whenever you feel like it.",
+          qa3Q: "What if I want to leave later?",
+          qa3A: "You are welcome to leave quietly at any time, no goodbye needed.",
+          codeNote: "Passcode for the entrance",
+          copyBtn: "Copy",
+          copiedBtn: "Copied",
+          atelierBtnNote: "Read Guide (note)",
+          atelierBtnOpen: "Open Atelier Door",
+          gentleNotePrefix: "Still feeling a little shy? →",
+          gentleNoteLink: "Go pet Marshmallow",
+          footerStamp: "LINE Stickers",
+          footerCopy: "© Hidamari-an Mokalatte",
+          toastPreparing: "Currently in preparation. Thank you for your patience.",
+          toastPreparingOpenChat: "Currently in preparation (please set SITE_CONFIG.openChatUrl).",
+          toastCopied: "Copied to clipboard",
+          toastCodeFallback: "Passcode: {code}",
+          stepLabels: ["Q1 / 3", "Q2 / 3", "Q3 / 3"],
+          questions: [
+            {
+              text: "How does your mind feel right now?",
+              choices: [
+                { label: "Taking a quiet stroll", score: { moka: 2 } },
+                { label: "A gentle breeze (a little unsure)", score: { scone: 2 } },
+                { label: "Full of thoughts", score: { latte: 1, marshmallow: 1 } }
+              ]
+            },
+            {
+              text: "What do you need most today?",
+              choices: [
+                { label: "A small step with steady posture", score: { moka: 2 } },
+                { label: "Warm reassurance", score: { latte: 2 } },
+                { label: "Quiet space to do nothing", score: { marshmallow: 2 } },
+                { label: "Time to untangle things", score: { scone: 2 } }
+              ]
+            },
+            {
+              text: "How are you doing today?",
+              choices: [
+                { label: "I tried my best!", score: { moka: 1, latte: 1 } },
+                { label: "Steady, bit by bit", score: { scone: 1, latte: 1 } },
+                { label: "Almost out of battery…", score: { marshmallow: 2 } }
+              ]
+            }
+          ],
+          results: {
+            moka: {
+              name: "Sencha (Moka)",
+              desc: "A crisp cup to let small mistakes pass and gently straighten your posture.",
+              omamori: "\"Even with a few stumbles, today deserves a gentle smile.\"",
+              actionLabel: "Read Letters"
+            },
+            latte: {
+              name: "Sakura Tea (Latte)",
+              desc: "A soothing cup to soften tension and return to \"I matter, and you matter too.\"",
+              omamori: "\"Pour the warmest kindness into your own heart first.\"",
+              actionLabel: "Pet Marshmallow"
+            },
+            marshmallow: {
+              name: "Warm Water / Hojicha (Marshmallow)",
+              desc: "Doing nothing today is a full 100/100. Start by petting Marshmallow.",
+              omamori: "\"Simply making it through today is already enough.\"",
+              actionLabel: "Pet Marshmallow"
+            },
+            scone: {
+              name: "Black Bean Tea (Scone-san)",
+              desc: "A calm cup to quietly separate tangled facts from assumptions.",
+              omamori: "\"Line things up one by one, and clarity will gently appear.\"",
+              actionLabel: "Read Letters"
+            }
+          }
+        }
+      };
+
+      const RESULT_META = {
+        moka: { img: "images/moka.jpg", borderColor: "#4B6272", configKey: "noteUrl" },
+        latte: { img: "images/latte.jpg", borderColor: "#DF9A9E", configKey: "marshmallowUrl" },
+        marshmallow: { img: "images/marshmallow.jpg", borderColor: "#E8A96B", configKey: "marshmallowUrl" },
+        scone: { img: "images/scone.jpg", borderColor: "#8A9B76", configKey: "noteUrl" }
+      };
+
+      let currentLang = "ja";
       const toastEl = document.getElementById("toast");
       let toastTimer = null;
 
@@ -2019,7 +2442,7 @@
           el.removeAttribute("rel");
           el.onclick = function (e) {
             e.preventDefault();
-            showToast(emptyMsg || "ただいま準備中です。もうしばらくお待ちくださいね。");
+            showToast(emptyMsg || I18N[currentLang].toastPreparing);
           };
         } else {
           el.setAttribute("href", url);
@@ -2029,19 +2452,78 @@
         }
       }
 
-      document.querySelectorAll("[data-config]").forEach(function (el) {
-        const key = el.getAttribute("data-config");
-        const msg = key === "openChatUrl"
-          ? "ただいま準備中です（SITE_CONFIG.openChatUrl にURLを登録してください）。"
-          : "ただいま準備中です。もうしばらくお待ちくださいね。";
-        bindConfigLink(el, key, msg);
+      function refreshConfigLinks() {
+        document.querySelectorAll("[data-config]").forEach(function (el) {
+          const key = el.getAttribute("data-config");
+          const msg = key === "openChatUrl"
+            ? I18N[currentLang].toastPreparingOpenChat
+            : I18N[currentLang].toastPreparing;
+          bindConfigLink(el, key, msg);
+        });
+      }
+
+      // 2. 言語切り替え処理
+      const scrollToggleBtn = document.getElementById("scrollToggleBtn");
+      const scrollPanel = document.getElementById("scrollPanel");
+
+      function applyLanguage(lang) {
+        currentLang = lang === "en" ? "en" : "ja";
+        const dict = I18N[currentLang];
+
+        document.documentElement.lang = currentLang;
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        // 巻物ボタンの状態反映
+        const isScrollOpen = scrollToggleBtn.getAttribute("aria-expanded") === "true";
+        scrollToggleBtn.textContent = isScrollOpen ? dict.scrollCloseBtn : dict.scrollOpenBtn;
+
+        // 言語ボタンのアクティブ表示
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          const isMatch = btn.getAttribute("data-lang") === currentLang;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+
+        // 診断画面が表示中なら言語に合わせて再描画
+        if (quizQuestion.classList.contains("is-active")) {
+          renderQuestion();
+        } else if (quizResult.classList.contains("is-active") && lastWinner) {
+          renderResultByWinner(lastWinner);
+        }
+
+        refreshConfigLinks();
+
+        try {
+          localStorage.setItem("hidamari_lang", currentLang);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-lang"));
+        });
       });
 
-      // 2. 参加コード表示・コピー
+      // 3. 参加コード表示・コピー
       const joinCode = SITE_CONFIG.joinCode || "hidamari";
       document.getElementById("joinCodeText").textContent = joinCode;
       const copyCodeBtn = document.getElementById("copyCodeBtn");
       copyCodeBtn.addEventListener("click", function () {
+        const dict = I18N[currentLang];
         const ta = document.createElement("textarea");
         ta.value = joinCode;
         ta.style.position = "fixed";
@@ -2050,29 +2532,27 @@
         ta.select();
         try {
           document.execCommand("copy");
-          copyCodeBtn.textContent = "コピーしました";
-          showToast("コピーしました");
+          copyCodeBtn.textContent = dict.copiedBtn;
+          showToast(dict.toastCopied);
           setTimeout(function () {
-            copyCodeBtn.textContent = "コピー";
+            copyCodeBtn.textContent = I18N[currentLang].copyBtn;
           }, 2200);
         } catch (err) {
-          showToast("参加コードは「" + joinCode + "」です");
+          showToast(dict.toastCodeFallback.replace("{code}", joinCode));
         }
         document.body.removeChild(ta);
       });
 
-      // 3. 掛け軸・巻物の折りたたみ
-      const scrollToggleBtn = document.getElementById("scrollToggleBtn");
-      const scrollPanel = document.getElementById("scrollPanel");
+      // 4. 掛け軸・巻物の折りたたみ
       scrollToggleBtn.addEventListener("click", function () {
         const isOpen = scrollToggleBtn.getAttribute("aria-expanded") === "true";
         const next = !isOpen;
         scrollToggleBtn.setAttribute("aria-expanded", String(next));
         scrollPanel.classList.toggle("is-open", next);
-        scrollToggleBtn.textContent = next ? "巻物をとじる" : "巻物をひらく";
+        scrollToggleBtn.textContent = next ? I18N[currentLang].scrollCloseBtn : I18N[currentLang].scrollOpenBtn;
       });
 
-      // 4. スクロールフェードイン（IntersectionObserver）
+      // 5. スクロールフェードイン（IntersectionObserver）
       const reveals = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(function (entries) {
@@ -2088,75 +2568,7 @@
         reveals.forEach(function (el) { el.classList.add("is-visible"); });
       }
 
-      // 5. 今日のお茶診断（3問 → 4結果）
-      const STEP_LABELS = ["一問目 / 三問", "二問目 / 三問", "三問目 / 三問"];
-      const QUESTIONS = [
-        {
-          text: "今のあたまの中は？",
-          choices: [
-            { label: "静かにお散歩中", score: { moka: 2 } },
-            { label: "少しだけ風がある（迷いがある）", score: { scone: 2 } },
-            { label: "考えごとがいっぱい", score: { latte: 1, marshmallow: 1 } }
-          ]
-        },
-        {
-          text: "いま一番ほしいのは？",
-          choices: [
-            { label: "背すじが整う、小さな一歩", score: { moka: 2 } },
-            { label: "あたたかい安心感", score: { latte: 2 } },
-            { label: "何もしない静かな余白", score: { marshmallow: 2 } },
-            { label: "絡まったものをほどく時間", score: { scone: 2 } }
-          ]
-        },
-        {
-          text: "今日のじぶんは？",
-          choices: [
-            { label: "よくがんばった！", score: { moka: 1, latte: 1 } },
-            { label: "まあまあ、ぼちぼち", score: { scone: 1, latte: 1 } },
-            { label: "もう電池が切れそう…", score: { marshmallow: 2 } }
-          ]
-        }
-      ];
-
-      const RESULTS = {
-        moka: {
-          name: "煎茶（モカ）",
-          img: "images/moka.jpg",
-          borderColor: "#4B6272",
-          desc: "失敗も「どうにかなる」と流して、背すじをすっと整える一服。",
-          omamori: "「少しドジでも、ここまで歩んだ今日に花まる。」",
-          actionLabel: "お便りをめくる",
-          configKey: "noteUrl"
-        },
-        latte: {
-          name: "桜湯（ラテ）",
-          img: "images/latte.jpg",
-          borderColor: "#DF9A9E",
-          desc: "気を張りつめた心をゆるめ、「私も大事、あなたも大事」に戻る一服。",
-          omamori: "「まず、あなた自身の心にいちばん優しいお湯をそそいで。」",
-          actionLabel: "マシュマロをなでる",
-          configKey: "marshmallowUrl"
-        },
-        marshmallow: {
-          name: "あたたかい白湯・ほうじ茶（マシュマロ）",
-          img: "images/marshmallow.jpg",
-          borderColor: "#E8A96B",
-          desc: "今日は何もしなくて100点満点。まずはマシュマロをなでにいく一服。",
-          omamori: "「今日もここまで過ごせただけで、100点満点だよ。」",
-          actionLabel: "マシュマロをなでる",
-          configKey: "marshmallowUrl"
-        },
-        scone: {
-          name: "黒豆茶（スコーンさん）",
-          img: "images/scone.jpg",
-          borderColor: "#8A9B76",
-          desc: "絡まった事実と思い込みを静かにほどく、落ち着いた一服。",
-          omamori: "「ひとつずつ並べ直せば、きっと大丈夫が見えてくる。」",
-          actionLabel: "お便りをめくる",
-          configKey: "noteUrl"
-        }
-      };
-
+      // 6. 今日のお茶診断（3問 → 4結果）
       const quizStart = document.getElementById("quizStart");
       const quizQuestion = document.getElementById("quizQuestion");
       const quizResult = document.getElementById("quizResult");
@@ -2169,6 +2581,7 @@
 
       let step = 0;
       const answers = [];
+      let lastWinner = null;
 
       function showScreen(target) {
         [quizStart, quizQuestion, quizResult].forEach(function (el) {
@@ -2178,8 +2591,9 @@
       }
 
       function renderQuestion() {
-        const q = QUESTIONS[step];
-        quizProgressLabel.textContent = STEP_LABELS[step];
+        const dict = I18N[currentLang];
+        const q = dict.questions[step];
+        quizProgressLabel.textContent = dict.stepLabels[step];
         quizQuestionText.textContent = q.text;
         quizChoices.innerHTML = "";
         q.choices.forEach(function (c) {
@@ -2189,7 +2603,7 @@
           btn.textContent = c.label;
           btn.addEventListener("click", function () {
             answers[step] = c.score;
-            if (step < QUESTIONS.length - 1) {
+            if (step < dict.questions.length - 1) {
               step += 1;
               renderQuestion();
             } else {
@@ -2198,6 +2612,28 @@
           });
           quizChoices.appendChild(btn);
         });
+      }
+
+      function renderResultByWinner(winner) {
+        const dict = I18N[currentLang];
+        const res = dict.results[winner];
+        const meta = RESULT_META[winner];
+
+        const avatarWrap = document.getElementById("resultAvatarWrap");
+        const resultImg = document.getElementById("resultImg");
+        avatarWrap.classList.remove("is-missing");
+        avatarWrap.style.borderColor = meta.borderColor;
+        document.getElementById("resultMissingLabel").textContent = meta.img;
+        resultImg.src = meta.img;
+        resultImg.alt = res.name;
+
+        document.getElementById("resultName").textContent = res.name;
+        document.getElementById("resultDesc").textContent = res.desc;
+        document.getElementById("resultOmamori").textContent = res.omamori;
+
+        const actionBtn = document.getElementById("resultActionBtn");
+        actionBtn.textContent = res.actionLabel;
+        bindConfigLink(actionBtn, meta.configKey, dict.toastPreparing);
       }
 
       function renderResult() {
@@ -2217,29 +2653,15 @@
           }
         });
 
-        const res = RESULTS[winner];
-        const avatarWrap = document.getElementById("resultAvatarWrap");
-        const resultImg = document.getElementById("resultImg");
-        avatarWrap.classList.remove("is-missing");
-        avatarWrap.style.borderColor = res.borderColor;
-        document.getElementById("resultMissingLabel").textContent = res.img;
-        resultImg.src = res.img;
-        resultImg.alt = res.name;
-
-        document.getElementById("resultName").textContent = res.name;
-        document.getElementById("resultDesc").textContent = res.desc;
-        document.getElementById("resultOmamori").textContent = res.omamori;
-
-        const actionBtn = document.getElementById("resultActionBtn");
-        actionBtn.textContent = res.actionLabel;
-        bindConfigLink(actionBtn, res.configKey, "ただいま準備中です。もうしばらくお待ちくださいね。");
-
+        lastWinner = winner;
+        renderResultByWinner(winner);
         showScreen(quizResult);
       }
 
       quizStartBtn.addEventListener("click", function () {
         step = 0;
         answers.length = 0;
+        lastWinner = null;
         renderQuestion();
         showScreen(quizQuestion);
       });
@@ -2256,8 +2678,19 @@
       quizRestartBtn.addEventListener("click", function () {
         step = 0;
         answers.length = 0;
+        lastWinner = null;
         showScreen(quizStart);
       });
+
+      // 初期言語の適用（保存済みがあれば復元）
+      let initialLang = "ja";
+      try {
+        const saved = localStorage.getItem("hidamari_lang");
+        if (saved === "en" || saved === "ja") {
+          initialLang = saved;
+        }
+      } catch (e) {}
+      applyLanguage(initialLang);
     })();
   </script>
 </body>
