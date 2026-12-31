@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お疲れさまの一杯カード｜ひだまり庵 モカラテ</title>
+  <meta name="description" content="大切な誰かへ、温かい一杯とひと言をそっと贈れるカードメーカーです。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --paper: #FFFDF9;
+      --mocha: #6F4E37;
+      --mocha-dark: #4B3621;
+      --sage: #7D9D85;
+      --sage-soft: #EEF4EF;
+      --border: #E8DED1;
+      --shadow: 0 10px 30px rgba(75, 54, 33, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background-color: var(--cream);
+      color: var(--mocha-dark);
+      font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+      color: var(--mocha-dark);
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--mocha);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    canvas#cardCanvas {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(75, 54, 33, 0.12);
+      background: var(--cream);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--mocha-dark);
+    }
+
+    /* 飲み物選択ボタン */
+    .drink-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .drink-btn {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--mocha-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .drink-btn:hover {
+      background: var(--cream);
+    }
+
+    .drink-btn.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: #35523C;
+      box-shadow: inset 0 0 0 1px var(--sage);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FFF;
+      color: var(--mocha-dark);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--sage);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      background: var(--sage-soft);
+      color: #46614D;
+      border: 1px solid #CFE0D3;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .preset-btn:hover { background: #DFEBE1; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.05s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary { background: var(--mocha); color: #FFF; }
+    .btn-secondary { background: var(--sage); color: #FFF; }
+    .btn:hover { opacity: 0.9; }
+
+    .toast {
+      font-size: 0.82rem;
+      color: var(--sage);
+      text-align: center;
+      min-height: 1.2em;
+      font-weight: 700;
+    }
+
+    .receive-banner {
+      display: none;
+      background: var(--sage-soft);
+      border: 1px solid #CFE0D3;
+      color: #46614D;
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+    }
+
+    .footer-link a {
+      color: var(--mocha);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--mocha);
+      padding-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="receiveBanner" class="receive-banner">
+      温かい一杯が届いています。ゆっくり、ひと息ついてくださいね。
+    </div>
+
+    <header>
+      <h1>お疲れさまの一杯カード</h1>
+      <p>大切な誰かへ、温かい一杯とひと言をそっとおすそわけ。</p>
+    </header>
+
+    <div class="layout">
+      <!-- プレビュー側 -->
+      <div class="panel preview-wrap">
+        <canvas id="cardCanvas" width="900" height="1200"></canvas>
+        <div id="toast" class="toast"></div>
+      </div>
+
+      <!-- 入力フォーム側 -->
+      <div class="panel">
+        <div class="field">
+          <label>贈る一杯を選ぶ</label>
+          <div class="drink-selector">
+            <button type="button" class="drink-btn active" data-drink="hojicha">ほうじ茶</button>
+            <button type="button" class="drink-btn" data-drink="matcha">抹茶ラテ</button>
+            <button type="button" class="drink-btn" data-drink="sayu">温かい白湯</button>
+            <button type="button" class="drink-btn" data-drink="mocha">カフェモカ</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="toName">贈る相手のお名前</label>
+          <input type="text" id="toName" placeholder="例：〇〇さん" value="〇〇さん" maxlength="20" />
+        </div>
+
+        <div class="field">
+          <label for="subMsg">下のひとことメッセージ</label>
+          <textarea id="subMsg" maxlength="40">ゆっくり、ひと息ついてね。</textarea>
+          <div class="presets">
+            <button type="button" class="preset-btn" data-msg="ゆっくり、ひと息ついてね。">ゆっくり、ひと息</button>
+            <button type="button" class="preset-btn" data-msg="いつもありがとう。無理しないでね。">いつもありがとう</button>
+            <button type="button" class="preset-btn" data-msg="今日はここまでで、大丈夫だよ。">今日はここまで</button>
+            <button type="button" class="preset-btn" data-msg="寒いから、温かくして過ごしてね。">温かくしてね</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fromName">あなたのお名前（空欄でもOK）</label>
+          <input type="text" id="fromName" placeholder="例：〇〇（空欄なら「ひだまり庵」）" value="〇〇" maxlength="20" />
+        </div>
+
+        <div class="actions">
+          <button type="button" id="downloadBtn" class="btn btn-primary">画像を保存して贈る（PNG）</button>
+          <button type="button" id="copyLinkBtn" class="btn btn-secondary">カードのリンクをコピーして贈る</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-link">
+      <a href="https://hidamari-mokalatte.github.io/">ひだまり庵 モカラテのお部屋へ戻る</a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("cardCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const toInput = document.getElementById("toName");
+    const msgInput = document.getElementById("subMsg");
+    const fromInput = document.getElementById("fromName");
+    const toast = document.getElementById("toast");
+    const receiveBanner = document.getElementById("receiveBanner");
+
+    // 画像アセットの管理
+    const images = {
+      hojicha: new Image(),
+      matcha: new Image(),
+      sayu: new Image(),
+      mocha: new Image(),
+      hanko: new Image()
+    };
+
+    images.hojicha.src = "assets/card-hojicha.jpg";
+    images.matcha.src = "assets/card-matcha.jpg";
+    images.sayu.src = "assets/card-sayu.jpg";
+    images.mocha.src = "assets/card-mocha.jpg";
+    images.hanko.src = "assets/hanko.png";
+
+    let loadedStatus = { hojicha: false, matcha: false, sayu: false, mocha: false, hanko: false };
+    let currentDrink = "hojicha";
+
+    Object.keys(images).forEach((key) => {
+      images[key].onload = () => {
+        loadedStatus[key] = true;
+        drawCard();
+      };
+    });
+
+    // URLパラメータ処理（受け取りモード）
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("to") || params.has("msg") || params.has("from") || params.has("drink")) {
+      if (params.get("to")) toInput.value = params.get("to");
+      if (params.get("msg")) msgInput.value = params.get("msg");
+      if (params.get("from")) fromInput.value = params.get("from");
+      if (params.get("drink") && ["hojicha", "matcha", "sayu", "mocha"].includes(params.get("drink"))) {
+        currentDrink = params.get("drink");
+        document.querySelectorAll(".drink-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.drink === currentDrink);
+        });
+      }
+      receiveBanner.style.display = "block";
+    }
+
+    function drawFallbackBg() {
+      ctx.fillStyle = "#FAF6F0";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#E8DED1";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+    }
+
+    function drawCard() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 1. 背景・キャラクター台紙（選択された飲み物に対応）
+      if (loadedStatus[currentDrink]) {
+        ctx.drawImage(images[currentDrink], 0, 0, canvas.width, canvas.height);
+      } else {
+        drawFallbackBg();
+      }
+
+      const toRaw = toInput.value.trim();
+      const toText = toRaw ? (toRaw.endsWith("へ") || toRaw.endsWith("さん") || toRaw.endsWith("くん") || toRaw.endsWith("ちゃん") ? toRaw : `${toRaw}へ`) : "あなたへ";
+      const subText = msgInput.value.trim() || "ゆっくり、ひと息ついてね。";
+      const fromRaw = fromInput.value.trim();
+      const fromText = fromRaw ? `${fromRaw}より` : "ひだまり庵より";
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#3E2C1E";
+
+      // 2. 上部テキスト（〇〇さんへ）
+      ctx.font = "700 52px 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif";
+      ctx.fillText(toText, canvas.width / 2, 165);
+
+      // 3. 固定メッセージ
+      ctx.font = "500 42px 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif";
+      ctx.fillText("今日もお疲れ様でした。", canvas.width / 2, 258);
+      ctx.fillText("温かい一杯を贈ります。", canvas.width / 2, 324);
+
+      // 4. 下部メッセージ（折り返し対応）
+      ctx.font = "500 38px 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif";
+      const lines = subText.split("\n");
+      let y = 965;
+      lines.slice(0, 2).forEach((line) => {
+        ctx.fillText(line, canvas.width / 2, y);
+        y += 54;
+      });
+
+      // 5. 落款スタンプ（「ひだまり庵」陽だまりスタンプ）
+      if (loadedStatus.hanko) {
+        const size = 96;
+        ctx.drawImage(images.hanko, 340, 1028, size, size);
+      }
+
+      // 6. 贈り主署名（〇〇より）
+      ctx.textAlign = "left";
+      ctx.font = "700 38px 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif";
+      ctx.fillText(fromText, 465, 1092);
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      setTimeout(() => { toast.textContent = ""; }, 2800);
+    }
+
+    // 飲み物切り替え
+    document.querySelectorAll(".drink-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".drink-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentDrink = btn.dataset.drink;
+        drawCard();
+      });
+    });
+
+    // 入力監視
+    [toInput, msgInput, fromInput].forEach((el) => {
+      el.addEventListener("input", drawCard);
+    });
+
+    // プリセット
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        msgInput.value = btn.dataset.msg;
+        drawCard();
+      });
+    });
+
+    // 画像保存
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      try {
+        const link = document.createElement("a");
+        link.download = `otsukaresama-${currentDrink}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("カードを保存しました。");
+      } catch (e) {
+        showToast("画像の保存に失敗しました。GitHub Pages上で実行してください。");
+      }
+    });
+
+    // リンクコピー
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      const url = new URL(window.location.href.split("?")[0]);
+      url.searchParams.set("drink", currentDrink);
+      url.searchParams.set("to", toInput.value.trim());
+      url.searchParams.set("msg", msgInput.value.trim());
+      url.searchParams.set("from", fromInput.value.trim());
+
+      navigator.clipboard.writeText(url.toString()).then(() => {
+        showToast("リンクをコピーしました！LINE等でそのまま贈れます。");
+      }).catch(() => {
+        showToast("コピーに失敗しました。");
+      });
+    });
+
+    if (document.fonts) {
+      document.fonts.ready.then(drawCard);
+    }
+    drawCard();
+  </script>
+</body>
+</html>
