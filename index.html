@@ -620,6 +620,100 @@
     }
 
     /* ============================================================
+       2.5 お知らせ（アップデート情報）
+    ============================================================ */
+    {
+    date: "2027.01.01",
+    textJa: "モカとラテの居場所、『ひだまり庵』オープンしました。",
+    textEn: "Hidamari-an, Moka and Latte's cozy home, is now open!",
+ 　 },
+　　{
+    date: "2027.01.01",
+    textJa: "手紙　大切な人へ贈る温かい一服のコーナーを新設。",
+    textEn: "Letters: Added a new corner for sending a warm cup to someone you care about.",
+  },
+  // ← これまでの項目が下に並びます
+    .news-section {
+      padding: 0 0 24px;
+    }
+
+    .news-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--shironeri);
+      border: 1px solid var(--border-washi);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 768px) {
+      .news-box {
+        padding: 20px 28px;
+      }
+    }
+
+    .news-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-washi);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--sumicha);
+    }
+
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .news-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    @media (min-width: 600px) {
+      .news-item {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 14px;
+      }
+    }
+
+    .news-date {
+      font-size: 0.78rem;
+      color: var(--sugi);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .news-text {
+      color: var(--sumicha-soft);
+    }
+
+    .news-text a {
+      color: var(--aitetsu);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .news-text a:hover {
+      opacity: 0.8;
+    }
+
+    /* ============================================================
        3. ごあいさつ／想い（#concept）
     ============================================================ */
     .concept-grid {
@@ -1514,7 +1608,21 @@
       // SNS・リンクまとめ
       instagramUrl: "https://www.instagram.com/mokalatte_couple?hvrq=cjB5NGlsMWI0cG93",
       threadsUrl: "https://www.threads.com/@mokalatte_couple",
-      litlinkUrl: "https://lit.link/eda9f120-5c3e-45ad-b4aa-96e3b20bd150"
+      litlinkUrl: "https://lit.link/eda9f120-5c3e-45ad-b4aa-96e3b20bd150",
+      // お知らせ・アップデート情報（ここに1行足すだけでHPに表示されます）
+      news: [
+        {
+          date: "2027.01.01",
+          textJa: "「ひだまり庵」のページを開きました。",
+          textEn: "Hidamari-an is now open."
+        },
+        {
+          date: "2026.12.31",
+          textJa: "大切な人へ贈る「お手紙（一杯カード）」を公開しました。",
+          textEn: "Launched "Letter" (Warm Cup Sharing Card).",
+          url: "https://hidamari-mokalatte.github.io/ippai-card/"
+        }
+      ]
     };
   </script>
 </head>
@@ -1595,6 +1703,21 @@
         <a data-config="ippaiCardUrl" href="https://hidamari-mokalatte.github.io/ippai-card/" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="heroBtnIppai">
           お手紙を贈る
         </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2.5 お知らせ（アップデート情報）
+    ============================================================ -->
+    <section class="news-section" id="news" aria-label="お知らせ">
+      <div class="container">
+        <div class="news-box reveal">
+          <div class="news-header">
+            <span class="blossom-dot" aria-hidden="true"></span>
+            <span data-i18n="newsHeading">お知らせ</span>
+          </div>
+          <ul class="news-list" id="newsList"></ul>
+        </div>
       </div>
     </section>
 
@@ -2064,6 +2187,7 @@
           heroBtnPet: "マシュマロをなでる",
           heroBtnTea: "今日のお茶診断",
           heroBtnIppai: "お手紙を贈る",
+          newsHeading: "お知らせ",
           conceptHeading: "想い",
           conceptLead: "静かに満ちて、ここに在る。",
           conceptP1: "世の中がどんどん早くなって、便利なものや楽しいことがすぐに手に入る時代。",
@@ -2244,6 +2368,7 @@
           heroBtnPet: "Pet Marshmallow",
           heroBtnTea: "Today's Tea Match",
           heroBtnIppai: "Send a Letter",
+          newsHeading: "Updates",
           conceptHeading: "Our Story",
           conceptLead: "Quietly full, simply here.",
           conceptP1: "The world moves faster every day, making convenience and quick pleasures easy to reach.",
@@ -2462,6 +2587,47 @@
         });
       }
 
+      // 1.5 お知らせ・アップデート情報の描画
+      function renderNews() {
+        const listEl = document.getElementById("newsList");
+        const sectionEl = document.getElementById("news");
+        if (!listEl || !sectionEl) return;
+        const items = Array.isArray(SITE_CONFIG.news) ? SITE_CONFIG.news : [];
+        if (items.length === 0) {
+          sectionEl.style.display = "none";
+          return;
+        }
+        sectionEl.style.display = "";
+        listEl.innerHTML = "";
+        items.forEach(function (item) {
+          const li = document.createElement("li");
+          li.className = "news-item";
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "news-date";
+          dateSpan.textContent = item.date || "";
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "news-text";
+          const label = currentLang === "en" ? (item.textEn || item.textJa || "") : (item.textJa || item.textEn || "");
+
+          if (item.url && item.url.trim()) {
+            const a = document.createElement("a");
+            a.href = item.url.trim();
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = label;
+            textSpan.appendChild(a);
+          } else {
+            textSpan.textContent = label;
+          }
+
+          li.appendChild(dateSpan);
+          li.appendChild(textSpan);
+          listEl.appendChild(li);
+        });
+      }
+
       // 2. 言語切り替え処理
       const scrollToggleBtn = document.getElementById("scrollToggleBtn");
       const scrollPanel = document.getElementById("scrollPanel");
@@ -2506,6 +2672,7 @@
         }
 
         refreshConfigLinks();
+        renderNews();
 
         try {
           localStorage.setItem("hidamari_lang", currentLang);
