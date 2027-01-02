@@ -2849,5 +2849,81 @@
       applyLanguage(initialLang);
     })();
   </script>
+<!-- 季節の庭 ＆ 隠れマシュマロ（2027-01-02追加） -->
+<style>
+  #seasonBadge{position:fixed;left:14px;bottom:14px;z-index:60;background:rgba(255,252,245,.92);border:1px solid rgba(180,140,100,.5);border-radius:999px;padding:8px 16px;font-size:13px;color:#6b543e;box-shadow:0 2px 10px rgba(120,90,60,.15);pointer-events:none}
+  #seasonCanvas{position:fixed;inset:0;z-index:55;pointer-events:none}
+  #hiddenMarshmallow{position:fixed;z-index:61;width:54px;height:54px;border-radius:50%;object-fit:cover;opacity:.55;cursor:pointer;border:2px solid rgba(255,252,245,.8);box-shadow:0 2px 8px rgba(120,90,60,.25);transition:opacity .3s,transform .3s}
+  #hiddenMarshmallow:hover{opacity:.95;transform:scale(1.08)}
+  #marshmallowMsg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:62;background:rgba(90,70,55,.94);color:#fff8ee;border-radius:14px;padding:12px 20px;font-size:14px;line-height:1.7;text-align:center;max-width:86vw;opacity:0;pointer-events:none;transition:opacity .4s}
+  #marshmallowMsg.show{opacity:1}
+</style>
+<canvas id="seasonCanvas" aria-hidden="true"></canvas>
+<div id="seasonBadge" aria-hidden="true"></div>
+<img id="hiddenMarshmallow" src="images/marshmallow.jpg" alt="隠れマシュマロ" title="見つけた？">
+<div id="marshmallowMsg" role="status"></div>
+<script>
+(function(){
+  var now=new Date(), month=now.getMonth()+1;
+  var season = (month>=3&&month<=5)?"spring":(month>=6&&month<=8)?"summer":(month>=9&&month<=11)?"autumn":"winter";
+  var GREET={spring:"🌸 春の庭です。桜の花びらが舞っています",
+             summer:"🌿 夏の庭です。木漏れ日の中でひと息どうぞ",
+             autumn:"🍂 秋の庭です。落ち葉と温かいお茶の季節",
+             winter:"❄️ 冬の庭です。雪景色の中でゆっくりどうぞ"};
+  document.getElementById("seasonBadge").textContent=GREET[season];
+
+  /* 季節のパーティクル */
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced){
+    var cv=document.getElementById("seasonCanvas"),ctx=cv.getContext("2d");
+    var W,H,parts=[];
+    var STYLE={spring:{n:26,color:"rgba(248,183,205,",r:[3,7],vy:[.3,.8],sway:1.2},
+               summer:{n:20,color:"rgba(190,225,170,",r:[2,5],vy:[.15,.45],sway:.7},
+               autumn:{n:24,color:"rgba(222,150,90,",r:[3,7],vy:[.4,.9],sway:1.4},
+               winter:{n:34,color:"rgba(255,255,255,",r:[2,5],vy:[.35,.9],sway:.8}}[season];
+    function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+    resize();addEventListener("resize",resize);
+    for(var i=0;i<STYLE.n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      r:STYLE.r[0]+Math.random()*(STYLE.r[1]-STYLE.r[0]),
+      vy:STYLE.vy[0]+Math.random()*(STYLE.vy[1]-STYLE.vy[0]),
+      ph:Math.random()*Math.PI*2,a:.35+Math.random()*.45});
+    (function tick(t){
+      ctx.clearRect(0,0,W,H);
+      parts.forEach(function(p){
+        p.y+=p.vy;p.x+=Math.sin(t/1600+p.ph)*STYLE.sway*.4;
+        if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=STYLE.color+p.a+")";ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    })(0);
+  }
+
+  /* 隠れマシュマロ（日替わりの場所） */
+  var SPOTS=[{right:"18px",top:"16%"},{left:"14px",top:"34%"},{right:"22px",top:"52%"},
+             {left:"18px",top:"68%"},{right:"16px",bottom:"110px"},{left:"26px",bottom:"150px"}];
+  var key=now.getFullYear()+"-"+month+"-"+now.getDate(),h=0;
+  for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
+  var spot=SPOTS[h%SPOTS.length],img=document.getElementById("hiddenMarshmallow");
+  Object.keys(spot).forEach(function(k){img.style[k]=spot[k];});
+  var MSGS=["見つけたにゃ。今日はいい日になるにゃ🐾",
+            "……みんな、えらいにゃ",
+            "なでてくれてありがとうにゃ。また明日、別の場所にいるにゃ",
+            "ここは内緒の場所にゃ。お茶でもどうぞ"];
+  img.addEventListener("click",function(){
+    var found=0;
+    try{
+      var days=JSON.parse(localStorage.getItem("hidamari_marshmallow_days")||"[]");
+      if(days.indexOf(key)===-1){days.push(key);localStorage.setItem("hidamari_marshmallow_days",JSON.stringify(days));}
+      found=days.length;
+    }catch(e){}
+    var msg=document.getElementById("marshmallowMsg");
+    msg.innerHTML=MSGS[h%MSGS.length]+(found>0?"<br><small>マシュマロを見つけた日："+found+"日</small>":"");
+    msg.classList.add("show");
+    img.style.opacity="1";
+    setTimeout(function(){msg.classList.remove("show");},4200);
+  });
+})();
+</script>
 </body>
 </html>
